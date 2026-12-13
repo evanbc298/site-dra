@@ -1,0 +1,21 @@
+{
+  "name": "MEDORA · Dra. Jaqueline Galiza",
+  "short_name": "MEDORA",
+  "description": "Check-up, anamnese e laudos da Dra. Jaqueline Galiza.",
+  "lang": "pt-BR",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7EF",
+  "theme_color": "#FBF7EF",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Novo check-up", "url": "./checkup.html", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] },
+    { "name": "Anamnese", "url": "./anamnese.html", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] }
+  ]
+}

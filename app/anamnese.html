@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antes da sua consulta</title>
+<meta name="claude:search" content="Questionário de pré-consulta (anamnese) para o paciente responder pelo celular antes do check-up: dados, objetivos, histórico, família, hábitos, humor e prevenção, em etapas com barra de progresso. No fim gera um arquivo para o médico importar no gerador de laudo.">
+<meta name="theme-color" content="#FBF7EF">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap">
+<style>
+:root{--creme:#FBF7EF;--linho:#F3ECDF;--fio:#E4D9C6;--ouro:#C9A84C;--ouro-esc:#8F6E22;--tinta:#2A2B2F;--t2:#5B5A57;--t3:#8A857C;--ok:#22B07D;--alerta:#E5484D}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--tinta);font:16px/1.5 "Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.teste{background:#FFF4E5;color:#8A4B00;text-align:center;font-size:12.5px;font-weight:700;padding:7px 12px;border-bottom:1px solid #F7D9B0}
+header{position:sticky;top:0;z-index:5;background:rgba(251,247,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--fio);padding:10px 16px 12px}
+.cab{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.cab img{width:30px}
+.cab b{font-weight:900;font-size:15px;display:block;line-height:1.2}
+.cab span{font-size:12.5px;color:var(--t3);font-weight:600}
+.cab .passo{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--ouro-esc);white-space:nowrap}
+.prog{max-width:640px;margin:10px auto 0;height:6px;border-radius:99px;background:var(--linho);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ouro);border-radius:99px;transition:width .3s}
+main{max-width:640px;margin:0 auto;padding:22px 16px 120px}
+h1{font-size:clamp(26px,7vw,34px);line-height:1.12;margin:0 0 8px;font-weight:900;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 4px;font-weight:900}
+.lead{color:var(--t2);margin:0 0 18px;font-size:16.5px}
+.nota{font-size:13.5px;color:var(--t3);margin:4px 0 12px}
+.campo{display:block;margin:14px 0}
+.campo > span{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+.campo > span small{font-weight:600;color:var(--t3)}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--tinta);background:#fff;border:1.5px solid var(--fio);border-radius:14px;padding:12px 14px;min-height:50px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid rgba(201,168,76,.45);outline-offset:1px;border-color:var(--ouro)}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ops{display:grid;gap:8px}
+.ops.lin{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.op{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-weight:700;font-size:15.5px;color:var(--tinta);background:#fff;border:1.5px solid var(--fio);border-radius:14px;padding:12px 14px;min-height:50px;cursor:pointer}
+.op::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #CDBF9F;background:#fff}
+.op.multi::before{border-radius:6px}
+.op[aria-pressed=true]{border-color:var(--ouro);background:#FFF9E8}
+.op[aria-pressed=true]::before{border-color:var(--ouro);background:var(--ouro);box-shadow:inset 0 0 0 3px #fff}
+.op.multi[aria-pressed=true]::before{box-shadow:none;background:var(--ouro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.q{background:#fff;border:1.5px solid var(--fio);border-radius:18px;padding:14px;margin:12px 0}
+.q > p{margin:0 0 10px;font-weight:800;font-size:15.5px}
+.q > p small{display:block;font-weight:600;color:var(--t3);font-size:13px}
+.q .op{background:var(--creme);min-height:46px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .op{width:auto;padding:10px 14px;min-height:44px;border-radius:99px}
+.chips .op::before{display:none}
+.chips .op[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.aviso{border-radius:16px;padding:14px 16px;margin:14px 0;font-size:15px}
+.aviso.vermelho{background:#FDECEC;border:1.5px solid #F3B3B5;color:#8E1F23}
+.aviso.ouro{background:#FFF9E8;border:1.5px solid #EAD9A6;color:#6C5316}
+.aviso b{display:block;margin-bottom:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--fio);border-radius:16px;padding:14px;cursor:pointer;font-size:15px}
+.consent input{width:24px;height:24px;flex:none;accent-color:var(--ouro);margin-top:2px}
+nav.rodape{position:fixed;left:0;right:0;bottom:0;background:rgba(251,247,239,.96);backdrop-filter:blur(10px);border-top:1px solid var(--fio);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+nav.rodape div{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.b{font:inherit;font-weight:800;font-size:16px;border-radius:99px;min-height:52px;padding:0 22px;cursor:pointer;border:1.5px solid var(--fio);background:#fff;color:var(--tinta)}
+.b.ouro{flex:1;background:var(--ouro);border-color:var(--ouro);color:#fff}
+.b.ouro:disabled{opacity:.45;cursor:not-allowed}
+.erro{color:var(--alerta);font-weight:700;font-size:14px;min-height:20px;margin:8px 0 0}
+.resumo{background:#fff;border:1.5px solid var(--fio);border-radius:18px;padding:6px 16px;margin:14px 0}
+.resumo div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--linho);font-size:14.5px}
+.resumo div:last-child{border-bottom:0}
+.resumo dt{color:var(--t2);font-weight:700}
+.resumo dd{margin:0;text-align:right;font-weight:800}
+.pronto{text-align:center;padding-top:20px}
+.pronto .selo{width:76px;height:76px;border-radius:50%;background:#E3F4EC;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:38px;font-weight:900}
+[hidden]{display:none!important}
+main:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="teste" id="teste">Versão de teste: use dados fictícios. As respostas ficam só neste aparelho.</div>
+<header>
+  <div class="cab"><img src="monograma.png" alt=""><div><b>Antes da sua consulta</b><span>Dra. Jaqueline Galiza · Médica</span></div><div class="passo" id="passo"></div></div>
+  <div class="prog"><i id="barra" style="width:0"></i></div>
+</header>
+<main id="tela" tabindex="-1"></main>
+<nav class="rodape"><div><button class="b" type="button" id="voltar">Voltar</button><button class="b ouro" type="button" id="seguir">Começar</button></div></nav>
+
+<script>
+"use strict";
+{
+/* ---------- Estado ---------- */
+const R = {};            // respostas
+const OBJ = ["Fazer um check-up geral", "Ter mais energia", "Cuidar do peso", "Dormir melhor", "Cuidar do coração", "Ansiedade ou estresse", "Entender exames alterados", "Prevenir doenças da família"];
+const DOENCAS = ["Pressão alta", "Diabetes", "Colesterol alto", "Tireoide", "Asma ou bronquite", "Depressão ou ansiedade", "Enxaqueca", "Refluxo ou gastrite", "Nenhuma"];
+const FAM = ["Infarto ou AVC antes dos 55 (homens) / 65 (mulheres)", "Pressão alta", "Colesterol alto", "Câncer", "Demência", "Nenhuma que eu saiba"];
+const FREQ = [["0", "Nenhuma vez"], ["1", "Vários dias"], ["2", "Mais da metade dos dias"], ["3", "Quase todos os dias"]];
+const PHQ9 = ["Pouco interesse ou pouco prazer em fazer as coisas", "Se sentir para baixo, deprimido(a) ou sem perspectiva", "Dificuldade para pegar no sono ou permanecer dormindo, ou dormir mais do que de costume", "Se sentir cansado(a) ou com pouca energia", "Falta de apetite ou comer demais", "Se sentir mal consigo mesmo(a), ou achar que é um fracasso ou que decepcionou sua família ou você mesmo(a)", "Dificuldade para se concentrar nas coisas, como ler ou ver televisão", "Lentidão para se movimentar ou falar, a ponto de outras pessoas perceberem, ou o oposto: estar tão agitado(a) que fica andando de um lado para o outro mais do que de costume", "Pensar em se ferir de alguma maneira ou que seria melhor estar morto(a)"];
+const GAD7 = ["Sentir-se nervoso(a), ansioso(a) ou muito tenso(a)", "Não ser capaz de impedir ou de controlar as preocupações", "Preocupar-se muito com diversas coisas", "Dificuldade para relaxar", "Ficar tão agitado(a) que se torna difícil permanecer sentado(a)", "Ficar facilmente aborrecido(a) ou irritado(a)", "Sentir medo como se algo terrível fosse acontecer"];
+const AUD1 = [["0", "Nunca"], ["1", "Uma vez por mês ou menos"], ["2", "2 a 4 vezes por mês"], ["3", "2 a 3 vezes por semana"], ["4", "4 ou mais vezes por semana"]];
+const AUD2 = [["0", "1 ou 2"], ["1", "3 ou 4"], ["2", "5 ou 6"], ["3", "7 a 9"], ["4", "10 ou mais"]];
+const AUD3 = [["0", "Nunca"], ["1", "Menos de uma vez por mês"], ["2", "Uma vez por mês"], ["3", "Uma vez por semana"], ["4", "Todos ou quase todos os dias"]];
+
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ehMulher = () => R.sexo === "F";
+
+/* ---------- Componentes ---------- */
+const texto = (id, rot, o = {}) => `<label class="campo"><span>${rot}${o.dica ? ` <small>${o.dica}</small>` : ""}</span>${o.area
+  ? `<textarea data-k="${id}" placeholder="${esc(o.ph || "")}">${esc(R[id] || "")}</textarea>`
+  : `<input type="${o.tipo || "text"}" data-k="${id}" value="${esc(R[id] || "")}" ${o.tipo === "number" ? `inputmode="decimal" min="0"` : ""} placeholder="${esc(o.ph || "")}" ${o.auto ? `autocomplete="${o.auto}"` : ""}>`}</label>`;
+const unica = (id, ops, o = {}) => `<div class="ops ${o.lin ? "lin" : ""}" role="radiogroup" ${o.rot ? `aria-label="${esc(o.rot)}"` : ""}>${ops.map(([v, t]) => `<button type="button" class="op" data-u="${id}" data-v="${v}" aria-pressed="${R[id] === v}">${t}</button>`).join("")}</div>`;
+const multi = (id, ops, chips) => `<div class="${chips ? "chips" : "ops"}">${ops.map(t => `<button type="button" class="op ${chips ? "" : "multi"}" data-m="${id}" data-v="${esc(t)}" aria-pressed="${(R[id] || []).includes(t)}">${esc(t)}</button>`).join("")}</div>`;
+const pergunta = (id, txt, ops, dica) => `<div class="q"><p>${txt}${dica ? `<small>${dica}</small>` : ""}</p>${unica(id, ops, { rot: txt })}</div>`;
+
+/* ---------- Etapas ---------- */
+const ETAPAS = [
+  { t: "Início", ok: () => R.consent === true, msg: "Marque a autorização para continuar.", html: () => `
+    <h1>Olá! Vamos preparar a sua consulta.</h1>
+    <p class="lead">São perguntas rápidas sobre você, sua saúde e seus hábitos. Leva uns 10 minutos. Assim a consulta rende mais e o seu laudo de check-up fica completo.</p>
+    <div class="aviso ouro"><b>Responda com calma e com sinceridade.</b>Não existe resposta certa ou errada. Se não souber alguma coisa, pode pular.</div>
+    <label class="consent"><input type="checkbox" id="consent" ${R.consent ? "checked" : ""}><span>Autorizo a Dra. Jaqueline Galiza a usar estas informações somente para a minha avaliação de saúde, com sigilo médico e conforme a Lei Geral de Proteção de Dados (LGPD). Posso pedir para corrigir ou apagar meus dados quando quiser.</span></label>` },
+
+  { t: "Sobre você", ok: () => R.nome && R.sexo && idadeDe(R.nasc) != null, msg: "Preencha nome, data de nascimento e sexo.", html: () => `
+    <h1>Sobre você</h1>
+    ${texto("nome", "Nome completo", { auto: "name" })}
+    ${texto("nasc", "Data de nascimento", { tipo: "date" })}
+    <div class="campo"><span>Sexo biológico <small>(usado nos cálculos dos exames)</small></span>${unica("sexo", [["F", "Feminino"], ["M", "Masculino"]], { lin: true, rot: "Sexo biológico" })}</div>
+    <div class="duas">${texto("altura", "Altura", { tipo: "number", dica: "em cm", ph: "165" })}${texto("peso", "Peso", { tipo: "number", dica: "em kg", ph: "70" })}</div>
+    ${texto("profissao", "Profissão", { ph: "O que você faz no dia a dia" })}` },
+
+  { t: "Objetivos", ok: () => true, html: () => `
+    <h1>O que te traz à consulta?</h1>
+    <p class="lead">Escolha quantos quiser.</p>
+    ${multi("objetivos", OBJ, true)}
+    ${texto("queixa", "Tem algum sintoma ou incômodo agora?", { area: true, ph: "Ex.: cansaço há 3 meses, dor de cabeça à tarde…" })}
+    ${texto("preocupa", "O que mais te preocupa na sua saúde?", { area: true })}` },
+
+  { t: "Sua saúde", ok: () => true, html: () => `
+    <h1>Sua saúde até aqui</h1>
+    <h2>Já teve ou tem alguma destas?</h2>
+    ${multi("doencas", DOENCAS, true)}
+    ${texto("doencas_outras", "Outras doenças ou problemas de saúde", { area: true })}
+    ${texto("medicamentos", "Remédios, vitaminas ou suplementos que usa", { area: true, ph: "Nome e como usa. Ex.: losartana 50 mg de manhã" })}
+    ${texto("alergias", "Alergias", { ph: "A remédios, alimentos ou outras. Se não tiver, escreva: nenhuma" })}
+    ${texto("cirurgias", "Cirurgias ou internações", { area: true })}
+    ${pergunta("f_antihip", "Usa remédio para pressão alta?", [["nao", "Não"], ["sim", "Sim"]])}
+    ${pergunta("f_glic", "Algum médico já disse que a sua glicose (açúcar no sangue) estava alta?", [["nao", "Não"], ["sim", "Sim"]], "Vale também durante uma gravidez.")}` },
+
+  { t: "Família", ok: () => true, html: () => `
+    <h1>Sua família</h1>
+    <p class="lead">Pais, irmãos, filhos, avós, tios e primos.</p>
+    ${pergunta("f_fam", "Alguém da família tem ou teve diabetes?", [["nao", "Não, ou não sei"], ["2", "Sim: avós, tios ou primos"], ["1", "Sim: pais, irmãos ou filhos"]])}
+    <h2>E estas?</h2>
+    ${multi("familia", FAM)}
+    ${texto("familia_obs", "Quer contar mais alguma coisa?", { area: true, ph: "Ex.: meu pai teve infarto aos 50" })}` },
+
+  { t: "Hábitos", ok: () => R.tabaco && R.aud1, msg: "Responda sobre cigarro e álcool.", html: () => `
+    <h1>Seus hábitos</h1>
+    ${pergunta("tabaco", "Você fuma (cigarro, palheiro, narguilé ou cigarro eletrônico)?", [["nao", "Nunca fumei"], ["ex", "Já fumei, parei"], ["sim", "Fumo"]])}
+    ${pergunta("aud1", "Com que frequência você toma bebidas alcoólicas?", AUD1)}
+    <div id="aud-mais" ${R.aud1 && R.aud1 !== "0" ? "" : "hidden"}>
+      ${pergunta("aud2", "Nos dias em que bebe, quantas doses costuma tomar?", AUD2, "1 dose = 1 lata de cerveja, 1 taça de vinho ou 1 dose de destilado.")}
+      ${pergunta("aud3", "Com que frequência toma 6 ou mais doses de uma vez?", AUD3)}
+    </div>
+    <h2>Movimento</h2>
+    <div class="duas">${texto("aerob", "Minutos de exercício por semana", { tipo: "number", dica: "caminhada, corrida, bike…", ph: "120" })}${texto("forca", "Treinos de força por semana", { tipo: "number", dica: "musculação, pilates…", ph: "2" })}</div>
+    ${pergunta("f_ativ", "Você faz pelo menos 30 minutos de atividade física por dia, no trabalho ou no tempo livre?", [["sim", "Sim"], ["nao", "Não"]])}
+    <h2>Alimentação</h2>
+    ${pergunta("f_veg", "Come verduras, legumes ou frutas todos os dias?", [["sim", "Sim, todo dia"], ["nao", "Nem todo dia"]])}
+    ${pergunta("ultra", "Com que frequência come ultraprocessados (salgadinho, biscoito recheado, refrigerante, embutidos, fast food)?", [["0", "Quase nunca"], ["1", "1 a 3 vezes por semana"], ["2", "4 a 6 vezes por semana"], ["3", "Todo dia"]])}` },
+
+  { t: "Sono", ok: () => true, html: () => `
+    <h1>Seu sono</h1>
+    ${texto("sono_h", "Quantas horas dorme por noite, em média?", { tipo: "number", ph: "7" })}
+    ${pergunta("ronco", "Você ronca alto (a ponto de ouvirem de outro cômodo)?", [["nao", "Não"], ["sim", "Sim"], ["ns", "Não sei"]])}
+    ${pergunta("pausa", "Alguém já viu você parar de respirar enquanto dormia?", [["nao", "Não"], ["sim", "Sim"], ["ns", "Não sei"]])}
+    ${pergunta("sonolencia", "Sente muito sono ou cansaço durante o dia?", [["nao", "Não"], ["as", "Às vezes"], ["sim", "Com frequência"]])}` },
+
+  { t: "Humor", ok: () => PHQ9.every((_, i) => R["phq" + i] != null), msg: "Responda todas as frases para continuar.", html: () => `
+    <h1>Como você tem se sentido</h1>
+    <p class="lead">Nas últimas 2 semanas, com que frequência você foi incomodado(a) por:</p>
+    ${PHQ9.map((t, i) => pergunta("phq" + i, `${i + 1}. ${t}`, FREQ)).join("")}
+    <div id="alerta-phq" ${Number(R.phq8) > 0 ? "" : "hidden"} class="aviso vermelho" role="alert"><b>Obrigado por contar. Você não está sozinho(a).</b>Se estiver pensando em se machucar agora, ligue para o <b>CVV: 188</b> (24 horas, gratuito) ou para o <b>SAMU: 192</b>. A Dra. Jaqueline vai ver esta resposta com prioridade.</div>` },
+
+  { t: "Ansiedade", ok: () => GAD7.every((_, i) => R["gad" + i] != null), msg: "Responda todas as frases para continuar.", html: () => `
+    <h1>Preocupação e tensão</h1>
+    <p class="lead">Nas últimas 2 semanas, com que frequência você foi incomodado(a) por:</p>
+    ${GAD7.map((t, i) => pergunta("gad" + i, `${i + 1}. ${t}`, FREQ)).join("")}` },
+
+  { t: "Saúde da mulher", so: ehMulher, ok: () => true, html: () => `
+    <h1>Saúde da mulher</h1>
+    ${texto("dum", "Data da última menstruação", { tipo: "date", dica: "se ainda menstrua" })}
+    ${pergunta("menopausa", "Já entrou na menopausa?", [["nao", "Não"], ["sim", "Sim"], ["ns", "Não sei"]])}
+    ${pergunta("contracep", "Usa anticoncepcional ou reposição hormonal?", [["nao", "Não"], ["sim", "Sim"]])}
+    ${texto("gestacoes", "Gestações", { ph: "Ex.: 2 partos, 1 cesárea. Diabetes ou pressão alta na gravidez?" })}
+    ${pergunta("v_colo", "Fez o preventivo (papanicolau ou teste de HPV) nos últimos 3 anos?", [["ok", "Sim"], ["pend", "Não"], ["na", "Não se aplica"]])}
+    ${pergunta("v_mama", "Fez mamografia nos últimos 2 anos?", [["ok", "Sim"], ["pend", "Não"], ["na", "Não se aplica / menos de 40 anos"]])}` },
+
+  { t: "Prevenção", ok: () => true, html: () => `
+    <h1>Prevenção</h1>
+    ${pergunta("v_vacinas", "Suas vacinas estão em dia (tétano, hepatite B, gripe, covid)?", [["ok", "Sim"], ["pend", "Não ou não sei"]])}
+    ${pergunta("v_dentista", "Foi ao dentista no último ano?", [["ok", "Sim"], ["pend", "Não"]])}
+    ${pergunta("v_intestino", "Fez exame de sangue oculto nas fezes ou colonoscopia?", [["ok", "Sim, em dia"], ["pend", "Não"], ["na", "Tenho menos de 45 anos"]])}
+    ${texto("obs_final", "Algo mais que a Dra. precisa saber?", { area: true })}` },
+
+  { t: "Revisão", ok: () => true, html: () => {
+    const c = campos();
+    const linhas = [["Nome", R.nome], ["Idade", c.idade ? c.idade + " anos" : ""], ["Altura / peso", [R.altura && R.altura + " cm", R.peso && R.peso + " kg"].filter(Boolean).join(" · ")], ["Objetivos", (R.objetivos || []).join(", ")], ["Remédios", R.medicamentos], ["Alergias", R.alergias], ["Cigarro", { nao: "Nunca fumou", ex: "Ex-fumante", sim: "Fuma" }[R.tabaco]], ["Exercício", R.aerob ? R.aerob + " min por semana" : ""]];
+    return `<h1>Confira as suas respostas</h1>
+      <p class="lead">Se algo estiver errado, use Voltar para corrigir.</p>
+      <dl class="resumo">${linhas.filter(l => l[1]).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+      <div class="aviso ouro"><b>Quase pronto.</b>Ao enviar, suas respostas vão para a Dra. Jaqueline antes da consulta.</div>`;
+  } },
+
+  { t: "Pronto", fim: true, ok: () => true, html: () => `
+    <div class="pronto"><div class="selo">✓</div><h1>Obrigado, ${esc((R.nome || "").split(" ")[0])}!</h1>
+    <p class="lead">Suas respostas estão prontas. Na versão de teste, elas ficam só neste aparelho: baixe o arquivo e entregue para a Dra.</p>
+    <button class="b ouro" type="button" id="baixar" style="width:100%">Baixar minhas respostas</button>
+    <p class="nota">Na versão oficial, este envio vai direto e com segurança para o sistema da Dra., sem arquivo.</p></div>` }
+];
+
+/* ---------- Cálculos (vão para o gerador de laudo) ---------- */
+function idadeDe(d) {
+  if (!d) return null;
+  const n = new Date(d + "T12:00:00"), h = new Date();
+  if (isNaN(n)) return null;
+  let a = h.getFullYear() - n.getFullYear();
+  if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) a--;
+  return a >= 0 && a < 120 ? a : null;
+}
+const soma = (pref, n) => { let s = 0; for (let i = 0; i < n; i++) { if (R[pref + i] == null) return null; s += Number(R[pref + i]); } return s; };
+function campos() {
+  const aud = R.aud1 == null ? null : R.aud1 === "0" ? 0 : Number(R.aud1) + Number(R.aud2 || 0) + Number(R.aud3 || 0);
+  const c = {
+    nome: R.nome, sexo: R.sexo, idade: idadeDe(R.nasc), altura: R.altura, peso: R.peso,
+    phq9: soma("phq", 9), gad7: soma("gad", 7), auditc: aud, aerob: R.aerob, forca: R.forca,
+    tabaco: R.tabaco, f_ativ: R.f_ativ, f_veg: R.f_veg, f_antihip: R.f_antihip, f_glic: R.f_glic, f_fam: R.f_fam,
+    v_vacinas: R.v_vacinas, v_dentista: R.v_dentista, v_intestino: R.v_intestino,
+    v_mama: ehMulher() ? R.v_mama : "na", v_colo: ehMulher() ? R.v_colo : "na"
+  };
+  for (const k in c) if (c[k] == null || c[k] === "") delete c[k];
+  return c;
+}
+function pacote() {
+  const extra = {
+    objetivos: R.objetivos || [], queixa: R.queixa, preocupa: R.preocupa, profissao: R.profissao,
+    doencas: (R.doencas || []).concat(R.doencas_outras ? [R.doencas_outras] : []), medicamentos: R.medicamentos, alergias: R.alergias, cirurgias: R.cirurgias,
+    familia: (R.familia || []).concat(R.familia_obs ? [R.familia_obs] : []),
+    ultraprocessados: { 0: "quase nunca", 1: "1 a 3x/semana", 2: "4 a 6x/semana", 3: "todo dia" }[R.ultra],
+    sono: { horas: R.sono_h, ronco: R.ronco, pausa_respiratoria: R.pausa, sonolencia: R.sonolencia },
+    mulher: ehMulher() ? { dum: R.dum, menopausa: R.menopausa, hormonio: R.contracep, gestacoes: R.gestacoes } : null,
+    observacoes: R.obs_final,
+    alerta_ideacao: Number(R.phq8) > 0
+  };
+  return { tipo: "anamnese-medora", versao: 1, criado: new Date().toISOString(), campos: campos(), extra };
+}
+
+/* ---------- Navegação ---------- */
+let i = 0;
+const visiveis = () => ETAPAS.filter(e => !e.so || e.so());
+const tela = document.getElementById("tela"), seguir = document.getElementById("seguir"), voltar = document.getElementById("voltar");
+function desenhar() {
+  const L = visiveis(), e = L[i];
+  tela.innerHTML = e.html() + `<p class="erro" id="erro" aria-live="polite"></p>`;
+  document.getElementById("passo").textContent = i === 0 || e.fim ? "" : `${i} de ${L.length - 2}`;
+  document.getElementById("barra").style.width = `${Math.round(i / (L.length - 1) * 100)}%`;
+  voltar.hidden = i === 0 || e.fim;
+  seguir.hidden = !!e.fim;
+  seguir.textContent = i === 0 ? "Começar" : L[i + 1] && L[i + 1].fim ? "Enviar respostas" : "Continuar";
+  const bx = document.getElementById("baixar");
+  if (bx) bx.onclick = baixar;
+  window.scrollTo(0, 0); tela.focus({ preventScroll: true });
+}
+tela.addEventListener("input", ev => {
+  const k = ev.target.dataset.k; if (k) R[k] = ev.target.value.trim();
+  if (ev.target.id === "consent") R.consent = ev.target.checked;
+});
+tela.addEventListener("change", ev => { if (ev.target.id === "consent") R.consent = ev.target.checked; });
+tela.addEventListener("click", ev => {
+  const b = ev.target.closest("button.op"); if (!b) return;
+  if (b.dataset.u) {
+    R[b.dataset.u] = b.dataset.v;
+    b.parentElement.querySelectorAll(".op").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (b.dataset.u === "aud1") { document.getElementById("aud-mais").hidden = b.dataset.v === "0"; if (b.dataset.v === "0") { delete R.aud2; delete R.aud3; } }
+    if (b.dataset.u === "phq8") document.getElementById("alerta-phq").hidden = !(Number(b.dataset.v) > 0);
+  } else if (b.dataset.m) {
+    const k = b.dataset.m, v = b.dataset.v, l = R[k] || (R[k] = []);
+    const on = !l.includes(v);
+    if (on) l.push(v); else l.splice(l.indexOf(v), 1);
+    b.setAttribute("aria-pressed", on);
+  }
+});
+seguir.onclick = () => {
+  const e = visiveis()[i];
+  if (!e.ok()) { document.getElementById("erro").textContent = e.msg || "Responda para continuar."; return; }
+  i++; desenhar();
+};
+voltar.onclick = () => { if (i > 0) { i--; desenhar(); } };
+function baixar() {
+  const blob = new Blob([JSON.stringify(pacote(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  const nome = (R.nome || "paciente").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase();
+  a.href = URL.createObjectURL(blob); a.download = `anamnese-${nome}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+desenhar();
+}
+
+if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
