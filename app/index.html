@@ -52,9 +52,36 @@ a.card:hover{border-color:var(--ouro);transform:translateY(-2px)}
 #msg.on{opacity:1}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){a.card,#msg{transition:none}}
+
+/* Abertura */
+#abertura{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 80% at 50% 40%,#FFFDF8 0%,#FBF7EF 55%,#F3ECDF 100%);display:grid;place-items:center;text-align:center;transition:opacity .7s ease,visibility .7s;cursor:pointer}
+#abertura.sai{opacity:0;visibility:hidden}
+.ab-c{display:grid;justify-items:center}
+.ab-anel{position:relative;width:148px;height:148px;display:grid;place-items:center}
+.ab-anel svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ab-anel circle{fill:none;stroke:#C9A84C;stroke-width:1.6;stroke-dasharray:440;stroke-dashoffset:440;animation:ab-traco 1.5s .15s cubic-bezier(.65,0,.35,1) forwards}
+.ab-logo{position:relative;width:70px;opacity:0;transform:scale(.82) translateY(6px);animation:ab-entra 1s .55s cubic-bezier(.2,.8,.2,1) forwards;-webkit-mask-image:linear-gradient(100deg,#000 40%,rgba(0,0,0,.55) 50%,#000 60%);-webkit-mask-size:300% 100%;mask-image:linear-gradient(100deg,#000 40%,rgba(0,0,0,.55) 50%,#000 60%);mask-size:300% 100%}
+.ab-logo.brilha{animation:ab-entra 1s .55s cubic-bezier(.2,.8,.2,1) forwards,ab-brilho 1.2s 1.4s ease-in-out forwards}
+.ab-marca{margin-top:22px;font-weight:800;font-size:15px;letter-spacing:.42em;padding-left:.42em;color:#8F6E22;display:flex}
+.ab-marca span{opacity:0;transform:translateY(8px);animation:ab-letra .5s cubic-bezier(.2,.8,.2,1) forwards}
+.ab-oi{margin-top:16px;font-size:clamp(22px,6vw,28px);font-weight:700;letter-spacing:-.015em;color:#2A2B2F;opacity:0;transform:translateY(8px);animation:ab-letra .7s 1.9s cubic-bezier(.2,.8,.2,1) forwards}
+.ab-sub{margin-top:4px;font-size:14px;color:#8A857C;opacity:0;animation:ab-letra .7s 2.15s ease forwards}
+@keyframes ab-traco{to{stroke-dashoffset:0}}
+@keyframes ab-entra{to{opacity:1;transform:none}}
+@keyframes ab-letra{to{opacity:1;transform:none}}
+@keyframes ab-brilho{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@media (prefers-reduced-motion:reduce){#abertura *{animation-duration:.01s!important;animation-delay:0s!important}.ab-anel circle{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<div id="abertura" role="presentation" aria-hidden="true">
+  <div class="ab-c">
+    <div class="ab-anel"><svg viewBox="0 0 148 148"><circle cx="74" cy="74" r="70"/></svg><img class="ab-logo brilha" src="monograma-hd.png" alt=""></div>
+    <div class="ab-marca">MEDORA</div>
+    <div class="ab-oi" id="ab-oi">Olá, Dra. Jaqueline.</div>
+    <div class="ab-sub">Pronta para cuidar de quem confia em você.</div>
+  </div>
+</div>
 <div class="teste">Versão de teste: use somente dados fictícios.</div>
 <div class="wrap">
   <div class="topo"><img src="monograma.png" alt=""><div><b>MEDORA</b><span>Dra. Jaqueline Galiza</span></div><button id="instalar" type="button" hidden>Instalar app</button></div>
@@ -119,6 +146,25 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedido
 inst.onclick = async () => { if (!pedido) return; pedido.prompt(); await pedido.userChoice.catch(() => null); pedido = null; inst.hidden = true; };
 window.addEventListener("appinstalled", () => { inst.hidden = true; aviso("App instalado."); });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+/* Abertura: uma vez por vez que o app é aberto */
+{
+  const ab = document.getElementById("abertura");
+  let ja = false; try { ja = sessionStorage.getItem("medora-abertura") === "1"; sessionStorage.setItem("medora-abertura", "1"); } catch {}
+  if (ja) ab.remove();
+  else {
+    const h = new Date().getHours();
+    const sauda = h < 5 ? "Boa noite" : h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+    document.getElementById("ab-oi").textContent = `${sauda}, Dra. Jaqueline.`;
+    const t = document.querySelector("h1"); if (t && t.textContent.startsWith("Olá")) t.textContent = `${sauda}, Dra. Jaqueline.`;
+    const marca = ab.querySelector(".ab-marca");
+    marca.innerHTML = [..."MEDORA"].map((c, k) => `<span style="animation-delay:${1.15 + k * .07}s">${c}</span>`).join("");
+    const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sair = () => { ab.classList.add("sai"); setTimeout(() => ab.remove(), 800); };
+    const tm = setTimeout(sair, reduz ? 900 : 3300);
+    ab.addEventListener("click", () => { clearTimeout(tm); sair(); });
+  }
 }
 </script>
 </body>
