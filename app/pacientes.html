@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pacientes · MEDORA</title>
+<meta name="claude:search" content="Lista de pacientes do app MEDORA com busca, situação de cada um e alertas; ficha do paciente com gráficos de evolução dos indicadores, linha do tempo das visitas e metas do último laudo. Versão de demonstração com pacientes fictícios.">
+<meta name="theme-color" content="#FBF7EF">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--creme:#FBF7EF;--linho:#F3ECDF;--fio:#E4D9C6;--ouro:#C9A84C;--ouro-esc:#8F6E22;--tinta:#2A2B2F;--t2:#5B5A57;--t3:#8A857C;
+  --ruim:#E5484D;--atencao:#F28C28;--normal:#3E4A57;--bom:#22B07D;--otimo:#2D7FD3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--creme);color:var(--tinta);font:15.5px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;word-spacing:.05em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.teste{background:#FFF4E5;color:#8A4B00;text-align:center;font-size:12.5px;font-weight:700;padding:7px 12px;border-bottom:1px solid #F7D9B0;padding-top:calc(7px + env(safe-area-inset-top))}
+.teste button{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--fio)}
+.hd{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.hd a.volta{font-weight:700;text-decoration:none;color:var(--tinta);border:1.5px solid var(--fio);background:#fff;border-radius:99px;padding:8px 14px;min-height:42px;display:inline-flex;align-items:center}
+.hd b{font-weight:800;font-size:16px}
+.hd .esp{flex:1}
+.b{font:inherit;font-weight:700;font-size:14px;border-radius:99px;padding:9px 16px;min-height:42px;cursor:pointer;border:1.5px solid var(--fio);background:#fff;color:var(--tinta);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.b.ouro{background:var(--ouro);border-color:var(--ouro);color:#fff}
+.b.esc{background:var(--tinta);border-color:var(--tinta);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em;line-height:1.1;margin:6px 0 4px}
+.sub{color:var(--t2);margin:0 0 16px}
+.busca{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--fio);border-radius:14px;padding:12px 14px;background:#fff;min-height:48px}
+.busca:focus,.b:focus-visible,select:focus{outline:3px solid rgba(201,168,76,.4);outline-offset:1px}
+.resumo-l{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+.resumo-l span{background:#fff;border:1px solid var(--fio);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+.lista{display:grid;gap:10px}
+.pac{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--fio);border-radius:18px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.pac:hover{border-color:var(--ouro)}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:16px}
+.pac b{display:block;font-size:16px}
+.pac small{display:block;color:var(--t3);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;background:#F6F2EA;color:var(--t2)}
+.chip.al{background:#FDECEC;color:#B42318}
+.chip.av2{background:#FFF1E2;color:#B5620F}
+.nota{text-align:center}
+.nota b{font-size:22px;line-height:1}
+.nota small{font-size:11px}
+/* ficha */
+.ficha-top{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--fio);border-radius:20px;padding:16px}
+.ficha-top .av{width:58px;height:58px;font-size:20px}
+.ficha-top h1{margin:0;font-size:clamp(22px,4vw,30px)}
+.ficha-top p{margin:2px 0 0;color:var(--t2);font-size:14px}
+.alertas{display:grid;gap:8px;margin:12px 0}
+.alerta{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:11px 14px;font-size:14px;font-weight:600}
+.alerta.r{background:#FDECEC;color:#8E1F23}
+.alerta.a{background:#FFF4E5;color:#8A4B00}
+.alerta.o{background:#EAF7F1;color:#17734F}
+.tabs{display:flex;gap:6px;margin:16px 0 12px;overflow-x:auto;scrollbar-width:none}
+.tabs button{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--fio);background:#fff;border-radius:99px;padding:9px 16px;cursor:pointer;white-space:nowrap;min-height:42px;color:var(--tinta)}
+.tabs button[aria-selected=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.graficos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.gr{background:#fff;border:1.5px solid var(--fio);border-radius:18px;padding:14px 14px 8px}
+.gr .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gr .t b{font-size:15px}
+.gr .t span{font-size:13px;font-weight:800}
+.gr .t small{font-weight:600;color:var(--t3)}
+.gr svg{width:100%;height:auto;display:block;margin-top:6px}
+.gr .delta{font-size:12.5px;color:var(--t2);margin:2px 0 4px}
+.tempo{list-style:none;margin:0;padding:0;position:relative}
+.tempo::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:var(--fio)}
+.tempo li{position:relative;padding:0 0 16px 44px}
+.tempo li .pt{position:absolute;left:6px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--ouro);border:4px solid var(--creme)}
+.tempo li.ret .pt{background:var(--normal)}
+.tempo .card{background:#fff;border:1.5px solid var(--fio);border-radius:16px;padding:12px 14px}
+.tempo .card b{display:block}
+.tempo .card small{color:var(--t3);font-weight:700}
+.tempo .card p{margin:6px 0 0;font-size:14px;color:var(--t2)}
+.tempo .itens{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.metas{display:grid;gap:10px}
+.meta{background:#fff;border:1.5px solid var(--fio);border-radius:16px;padding:14px}
+.meta b{display:block;font-size:15.5px}
+.meta p{margin:2px 0 10px;color:var(--t2);font-size:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--fio);background:var(--creme);border-radius:99px;padding:7px 12px;cursor:pointer;min-height:38px;color:var(--tinta)}
+.seg button[aria-pressed=true].s-ok{background:#E3F4EC;border-color:var(--bom);color:#17734F}
+.seg button[aria-pressed=true].s-parc{background:#FFF1E2;border-color:var(--atencao);color:#B5620F}
+.seg button[aria-pressed=true].s-nao{background:#FDECEC;border-color:var(--ruim);color:#B42318}
+.seg button[aria-pressed=true].s-and{background:#EEF2F5;border-color:var(--normal);color:var(--normal)}
+.vazio{text-align:center;color:var(--t3);padding:30px 10px}
+.acoes-f{display:flex;gap:8px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media (max-width:640px){.ficha-top{grid-template-columns:auto 1fr}.ficha-top .acoes-f{grid-column:1/-1}.pac{grid-template-columns:auto 1fr}.pac .nota{display:none}}
+</style>
+</head>
+<body>
+<div class="teste" id="teste">Demonstração com pacientes fictícios. Nada aqui é real.<button type="button" id="restaurar">Restaurar exemplo</button></div>
+<header><div class="hd"><a class="volta" href="app.html" id="voltar">← Início</a><b id="titulo">Pacientes</b><span class="esp"></span><a class="b ouro" href="anamnese.html" id="novo">+ Novo paciente</a></div></header>
+<main id="tela"></main>
+
+<script>
+"use strict";
+{
+/* ============ Camada de dados ============
+   Hoje: demonstração com pacientes fictícios guardados só neste aparelho.
+   Sistema real: as mesmas funções passam a ler/gravar no banco seguro (ver sistema/banco/schema.sql). */
+const CHAVE = "medora-demo-pacientes-v1";
+const hoje = new Date();
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const mesesAtras = m => { const d = new Date(hoje); d.setMonth(d.getMonth() - m); return iso(d); };
+function semente() {
+  return { pacientes: [
+    { id: "p1", nome: "Marina Exemplo", nasc: "1984-05-14", sexo: "F", altura: 164, consentimento: mesesAtras(13),
+      visitas: [
+        { id: "v1", data: mesesAtras(12), tipo: "checkup", m: { peso: 72.4, cintura: 91, pas: 128, pad: 84 }, e: { glicemia: 99, hba1c: 5.6, ldl: 148, hdl: 52, tg: 128 }, s: { phq9: 7, gad7: 8 }, idadeBio: 41.2, nota: 64, metas: [{ t: "Mais movimento", d: "150 min de caminhada por semana", st: "parc" }, { t: "Menos ultraprocessados", d: "Trocar lanches por frutas e castanhas", st: "ok" }, { t: "Sono regular", d: "Mesmo horário para dormir", st: "nao" }], nota_txt: "Primeiro check-up. Queixa de cansaço à tarde.", prev: { v_mama: "ok", v_colo: "ok", v_vacinas: "pend" } },
+        { id: "v2", data: mesesAtras(6), tipo: "checkup", m: { peso: 70.9, cintura: 88, pas: 122, pad: 80 }, e: { glicemia: 96, hba1c: 5.5, ldl: 138, hdl: 55, tg: 110 }, s: { phq9: 6, gad7: 7 }, idadeBio: 37.6, nota: 70, metas: [{ t: "Força 2x por semana", d: "Incluir 2 treinos de força", st: "ok" }, { t: "Sono regular", d: "Deitar até 23h", st: "parc" }, { t: "LDL abaixo de 130", d: "Menos embutidos", st: "ok" }], nota_txt: "Melhorou energia. Mantém caminhada.", prev: { v_mama: "ok", v_colo: "ok", v_vacinas: "pend" } },
+        { id: "v3", data: mesesAtras(1), tipo: "checkup", m: { peso: 68.7, cintura: 84, pas: 118, pad: 76 }, e: { glicemia: 92, hba1c: 5.4, ldl: 132, hdl: 58, tg: 96 }, s: { phq9: 4, gad7: 5 }, idadeBio: 32.8, nota: 72, metas: [{ t: "Mais movimento", d: "Chegar a 150 min + 2 treinos de força", st: "and" }, { t: "Sono mais regular", d: "Mesmo horário 7 dias por semana", st: "and" }, { t: "Colesterol LDL", d: "Repetir exame em 6 meses", st: "and" }], nota_txt: "Ótima evolução. Vacinas ainda pendentes.", prev: { v_mama: "ok", v_colo: "ok", v_vacinas: "pend" }, proximo: (() => { const d = new Date(hoje); d.setMonth(d.getMonth() + 5); return iso(d); })() }
+      ] },
+    { id: "p2", nome: "Roberto Fictício", nasc: "1968-09-02", sexo: "M", altura: 176, consentimento: mesesAtras(9),
+      visitas: [
+        { id: "v4", data: mesesAtras(8), tipo: "checkup", m: { peso: 94.2, cintura: 106, pas: 146, pad: 92 }, e: { glicemia: 118, hba1c: 6.1, ldl: 171, hdl: 38, tg: 236 }, s: { phq9: 3, gad7: 2 }, idadeBio: 63.1, nota: 46, metas: [{ t: "Pressão", d: "Medir em casa 3x por semana", st: "parc" }, { t: "Caminhar", d: "30 min por dia", st: "nao" }, { t: "Álcool", d: "No máximo 2 doses no fim de semana", st: "parc" }], nota_txt: "Pré-diabetes e pressão elevada. Encaminhado para reavaliação da pressão.", prev: { v_intestino: "pend", v_vacinas: "pend" } },
+        { id: "v5", data: mesesAtras(2), tipo: "retorno", m: { peso: 92.1, cintura: 103, pas: 138, pad: 88 }, e: {}, s: {}, metas: [], nota_txt: "Retorno. Pressão melhor, peso -2 kg. Pedidos exames de controle.", proximo: mesesAtras(1) }
+      ] },
+    { id: "p3", nome: "Ana Demonstração", nasc: "1991-01-23", sexo: "F", altura: 158, consentimento: mesesAtras(3),
+      visitas: [
+        { id: "v6", data: mesesAtras(2), tipo: "checkup", m: { peso: 55.3, cintura: 70, pas: 108, pad: 70 }, e: { glicemia: 84, hba1c: 5.1, ldl: 96, hdl: 71, tg: 64 }, s: { phq9: 11, gad7: 12 }, idadeBio: 30.4, nota: 79, metas: [{ t: "Saúde mental", d: "Conversar sobre acompanhamento psicológico", st: "and" }, { t: "Força", d: "2 treinos por semana", st: "and" }, { t: "Vitamina D", d: "Sol 15 min por dia", st: "and" }], nota_txt: "Exames ótimos. Ansiedade moderada: combinado acompanhamento.", prev: { v_colo: "pend", v_vacinas: "ok" }, proximo: (() => { const d = new Date(hoje); d.setMonth(d.getMonth() + 4); return iso(d); })() }
+      ] }
+  ] };
+}
+const Dados = {
+  _db: null,
+  carregar() {
+    if (this._db) return this._db;
+    try { this._db = JSON.parse(localStorage.getItem(CHAVE)); } catch { this._db = null; }
+    if (!this._db || !Array.isArray(this._db.pacientes)) this._db = semente();
+    return this._db;
+  },
+  salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(this._db)); } catch {} },
+  listar() { return this.carregar().pacientes; },
+  obter(id) { return this.listar().find(p => p.id === id) || null; },
+  metaStatus(pid, vid, k, st) { const v = this.obter(pid)?.visitas.find(x => x.id === vid); if (v && v.metas[k]) { v.metas[k].st = st; this.salvar(); } },
+  restaurar() { this._db = semente(); this.salvar(); }
+};
+
+/* ============ Utilidades ============ */
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const COR = { ruim: "#E5484D", atencao: "#F28C28", normal: "#3E4A57", bom: "#22B07D", otimo: "#2D7FD3" };
+const TINT = { ruim: "#FBE3E4", atencao: "#FDEBD8", normal: "#E9ECEF", bom: "#DDF3EA", otimo: "#DDEBFA" };
+const idade = n => { const d = new Date(n + "T12:00:00"); let a = hoje.getFullYear() - d.getFullYear(); if (hoje < new Date(hoje.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
+const dataBR = s => s ? s.split("-").reverse().join("/") : "";
+const mesAno = s => { const M = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"]; const [a, m] = s.split("-"); return `${M[+m - 1]}/${a.slice(2)}`; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString("pt-BR");
+const ultimaCom = (p, f) => [...p.visitas].reverse().find(f);
+const stNota = v => v == null ? null : v >= 92 ? "otimo" : v >= 78 ? "bom" : v >= 62 ? "normal" : v >= 40 ? "atencao" : "ruim";
+const iniciais = n => n.split(" ").filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase();
+
+/* Indicadores acompanhados ao longo do tempo (faixas iguais às do laudo) */
+const SERIES = [
+  { id: "nota", nome: "Nota de saúde", u: "", get: v => v.nota, faixas: () => [[0, 40, "ruim"], [40, 62, "atencao"], [62, 78, "normal"], [78, 92, "bom"], [92, 100, "otimo"]], d: 0, melhor: "sobe" },
+  { id: "idadeBio", nome: "Idade biológica", u: "anos", get: v => v.idadeBio, faixas: null, d: 1, melhor: "desce" },
+  { id: "peso", nome: "Peso", u: "kg", get: v => v.m.peso, faixas: null, d: 1, melhor: null },
+  { id: "cintura", nome: "Cintura", u: "cm", get: v => v.m.cintura, faixas: p => p.sexo === "M" ? [[60, 94, "bom"], [94, 102, "atencao"], [102, 130, "ruim"]] : [[55, 80, "bom"], [80, 88, "atencao"], [88, 120, "ruim"]], d: 0, melhor: "desce" },
+  { id: "pas", nome: "Pressão sistólica", u: "mmHg", get: v => v.m.pas, faixas: () => [[90, 120, "otimo"], [120, 140, "atencao"], [140, 180, "ruim"]], d: 0, melhor: "desce" },
+  { id: "ldl", nome: "LDL", u: "mg/dL", get: v => v.e.ldl, faixas: () => [[40, 100, "otimo"], [100, 115, "bom"], [115, 160, "atencao"], [160, 220, "ruim"]], d: 0, melhor: "desce" },
+  { id: "hba1c", nome: "HbA1c", u: "%", get: v => v.e.hba1c, faixas: () => [[4, 5.7, "bom"], [5.7, 6.5, "atencao"], [6.5, 9, "ruim"]], d: 1, melhor: "desce" },
+  { id: "tg", nome: "Triglicerídeos", u: "mg/dL", get: v => v.e.tg, faixas: () => [[30, 100, "otimo"], [100, 150, "bom"], [150, 200, "atencao"], [200, 400, "ruim"]], d: 0, melhor: "desce" },
+  { id: "phq9", nome: "Humor (PHQ-9)", u: "pontos", get: v => v.s.phq9, faixas: () => [[0, 5, "bom"], [5, 10, "atencao"], [10, 27, "ruim"]], d: 0, melhor: "desce" }
+];
+const stDe = (serie, p, v) => { const f = serie.faixas && serie.faixas(p); if (!f || v == null) return null; const x = f.find(([a, b]) => v >= a && v < b) || (v < f[0][0] ? f[0] : f[f.length - 1]); return x[2]; };
+
+function alertas(p) {
+  const L = [], u = p.visitas[p.visitas.length - 1], prox = ultimaCom(p, v => v.proximo)?.proximo;
+  if (prox && prox < iso(hoje)) L.push(["r", `Retorno atrasado desde ${dataBR(prox)}.`]);
+  else if (prox) { const dias = Math.round((new Date(prox) - hoje) / 864e5); if (dias <= 30) L.push(["a", `Retorno em ${dias} dias (${dataBR(prox)}).`]); }
+  const ex = ultimaCom(p, v => v.e && v.e.ldl != null);
+  if (ex && ex.e.ldl >= 160) L.push(["r", `LDL ${ex.e.ldl} mg/dL em ${mesAno(ex.data)}: repetir e reavaliar.`]);
+  const pa = ultimaCom(p, v => v.m && v.m.pas != null);
+  if (pa && pa.m.pas >= 140) L.push(["r", `Pressão ${pa.m.pas}/${pa.m.pad} na última medida.`]);
+  const ph = ultimaCom(p, v => v.s && v.s.phq9 != null);
+  if (ph && ph.s.phq9 >= 10) L.push(["a", `PHQ-9 de ${ph.s.phq9} pontos: sinais de humor que merecem acompanhamento.`]);
+  const pv = ultimaCom(p, v => v.prev)?.prev || {};
+  const pend = { v_mama: "mamografia", v_colo: "preventivo", v_intestino: "rastreio de intestino", v_vacinas: "vacinas" };
+  const lst = Object.keys(pend).filter(k => pv[k] === "pend").map(k => pend[k]);
+  if (lst.length) L.push(["a", `Prevenção pendente: ${lst.join(", ")}.`]);
+  const ex2 = p.visitas.filter(v => v.e && v.e.ldl != null);
+  if (ex2.length) { const meses = (hoje - new Date(ex2[ex2.length - 1].data)) / (30.4 * 864e5); if (meses > 11) L.push(["a", "Exames de sangue com mais de 1 ano."]); }
+  if (!L.length) L.push(["o", "Nada pendente. Tudo em dia."]);
+  return L;
+}
+
+/* ============ Telas ============ */
+const tela = document.getElementById("tela");
+function lista(filtro = "") {
+  document.getElementById("titulo").textContent = "Pacientes";
+  document.getElementById("voltar").href = "app.html";
+  const P = Dados.listar();
+  const f = filtro.trim().toLowerCase();
+  const vis = P.filter(p => p.nome.toLowerCase().includes(f));
+  const atras = P.filter(p => alertas(p).some(a => a[0] === "r")).length;
+  tela.innerHTML = `<h1>Seus pacientes</h1><p class="sub">Toque em um paciente para ver a evolução, as visitas e as metas.</p>
+    <input class="busca" id="busca" type="search" placeholder="Buscar pelo nome" value="${esc(filtro)}" aria-label="Buscar paciente">
+    <div class="resumo-l"><span>${P.length} pacientes</span>${atras ? `<span style="color:#B42318">${atras} com alerta</span>` : ""}</div>
+    <div class="lista">${vis.map(p => {
+      const u = p.visitas[p.visitas.length - 1], n = ultimaCom(p, v => v.nota != null)?.nota, st = stNota(n);
+      const al = alertas(p).filter(a => a[0] !== "o");
+      return `<button class="pac" type="button" data-id="${esc(p.id)}"><span class="av" style="background:${COR[st] || "#9AA5B1"}">${esc(iniciais(p.nome))}</span>
+        <span><b>${esc(p.nome)}</b><small>${idade(p.nasc)} anos · última visita ${dataBR(u.data)} · ${p.visitas.length} ${p.visitas.length === 1 ? "visita" : "visitas"}</small>
+        <span class="chips">${al.slice(0, 2).map(a => `<span class="chip ${a[0] === "r" ? "al" : "av2"}">${esc(a[1].split(":")[0].replace(/\.$/, ""))}</span>`).join("")}</span></span>
+        ${n != null ? `<span class="nota"><b style="color:${COR[st]}">${n}</b><small>nota</small></span>` : "<span></span>"}</button>`;
+    }).join("") || `<p class="vazio">Nenhum paciente com esse nome.</p>`}</div>`;
+  const b = document.getElementById("busca");
+  b.oninput = () => { const pos = b.selectionStart; lista(b.value); const nb = document.getElementById("busca"); nb.focus(); nb.setSelectionRange(pos, pos); };
+}
+
+function grafico(serie, p) {
+  const pts = p.visitas.map(v => ({ d: v.data, y: serie.get(v) })).filter(x => x.y != null);
+  if (!pts.length) return "";
+  const W = 320, H = 130, L = 34, R = 12, T = 10, B = 22;
+  const fx = serie.faixas && serie.faixas(p);
+  let lo = Math.min(...pts.map(x => x.y)), hi = Math.max(...pts.map(x => x.y));
+  const pad = Math.max((hi - lo) * .35, Math.abs(hi) * .06, 1); lo -= pad; hi += pad;
+  if (serie.id === "nota") { lo = Math.max(0, lo); hi = Math.min(100, hi); }
+  const t0 = new Date(pts[0].d).getTime(), t1 = new Date(pts[pts.length - 1].d).getTime();
+  const X = d => pts.length === 1 ? (L + W - R) / 2 : L + (new Date(d).getTime() - t0) / (t1 - t0 || 1) * (W - L - R);
+  const Y = y => T + (1 - (y - lo) / (hi - lo)) * (H - T - B);
+  const faixas = fx ? fx.map(([a, b, s]) => { const y1 = Y(Math.min(b, hi)), y2 = Y(Math.max(a, lo)); return y2 > y1 ? `<rect x="${L}" y="${y1}" width="${W - L - R}" height="${y2 - y1}" fill="${TINT[s]}"/>` : ""; }).join("") : `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="#F6F2EA"/>`;
+  const ult = pts[pts.length - 1], st = stDe(serie, p, ult.y);
+  const linha = pts.map((x, k) => `${k ? "L" : "M"}${X(x.d).toFixed(1)},${Y(x.y).toFixed(1)}`).join(" ");
+  const real = serie.id === "idadeBio" ? (() => { const y = Y(idade(p.nasc)); return y > T && y < H - B ? `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#8A857C" stroke-dasharray="4 4"/><text x="${W - R}" y="${y - 4}" text-anchor="end" font-size="10" fill="#8A857C">idade real ${idade(p.nasc)}</text>` : ""; })() : "";
+  let delta = "";
+  if (pts.length > 1) {
+    const dv = ult.y - pts[0].y, bom = serie.melhor ? (serie.melhor === "sobe" ? dv > 0 : dv < 0) : null;
+    delta = `<p class="delta">${dv > 0 ? "▲" : dv < 0 ? "▼" : "="} ${fmt(Math.abs(dv), serie.d)} ${esc(serie.u)} desde ${mesAno(pts[0].d)}${bom == null || dv === 0 ? "" : bom ? " · <b style='color:#17734F'>melhorou</b>" : " · <b style='color:#B42318'>piorou</b>"}</p>`;
+  }
+  return `<div class="gr"><div class="t"><b>${esc(serie.nome)}</b><span style="color:${st ? COR[st] : "var(--tinta)"}">${fmt(ult.y, serie.d)} <small>${esc(serie.u)}</small></span></div>${delta}
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução de ${esc(serie.nome)}">${faixas}${real}
+      <text x="${L - 6}" y="${Y(hi) + 10}" text-anchor="end" font-size="10" fill="#8A857C">${fmt(hi, 0)}</text><text x="${L - 6}" y="${Y(lo)}" text-anchor="end" font-size="10" fill="#8A857C">${fmt(lo, 0)}</text>
+      <path d="${linha}" fill="none" stroke="#2A2B2F" stroke-width="2.2" stroke-linejoin="round"/>
+      ${pts.map(x => { const s = stDe(serie, p, x.y); return `<circle cx="${X(x.d)}" cy="${Y(x.y)}" r="5" fill="${s ? COR[s] : "#2A2B2F"}" stroke="#fff" stroke-width="2"/>`; }).join("")}
+      ${pts.map((x, k) => `<text x="${X(x.d)}" y="${H - 6}" text-anchor="${pts.length === 1 ? "middle" : k === 0 ? "start" : k === pts.length - 1 ? "end" : "middle"}" font-size="10" fill="#8A857C">${mesAno(x.d)}</text>`).join("")}
+    </svg></div>`;
+}
+
+let aba = "evolucao";
+function ficha(id) {
+  const p = Dados.obter(id); if (!p) return lista();
+  document.getElementById("titulo").textContent = "Ficha";
+  document.getElementById("voltar").href = "#";
+  const n = ultimaCom(p, v => v.nota != null)?.nota, st = stNota(n);
+  const ultCk = ultimaCom(p, v => v.metas && v.metas.length);
+  const ST = [["ok", "Cumprida"], ["parc", "Parcial"], ["nao", "Não cumprida"], ["and", "Em andamento"]];
+  const conteudo = {
+    evolucao: () => { const g = SERIES.map(s => grafico(s, p)).join(""); return g ? `<div class="graficos">${g}</div>` : `<p class="vazio">Ainda sem medidas.</p>`; },
+    visitas: () => `<ol class="tempo">${[...p.visitas].reverse().map(v => `<li class="${v.tipo === "retorno" ? "ret" : ""}"><span class="pt"></span><div class="card">
+      <small>${dataBR(v.data)} · ${v.tipo === "retorno" ? "Retorno" : "Check-up"}</small><b>${v.nota != null ? `Nota ${v.nota}` : "Consulta de retorno"}${v.idadeBio ? ` · idade biológica ${fmt(v.idadeBio, 0)}` : ""}</b>
+      ${v.nota_txt ? `<p>${esc(v.nota_txt)}</p>` : ""}
+      <div class="itens">${v.tipo === "checkup" ? `<span class="chip">Anamnese</span>` : ""}${Object.keys(v.e || {}).length ? `<span class="chip">Exames (${Object.keys(v.e).length})</span>` : ""}${v.nota != null ? `<span class="chip">Laudo entregue</span>` : ""}${v.metas && v.metas.length ? `<span class="chip">${v.metas.filter(m => m.st === "ok").length} de ${v.metas.length} metas cumpridas</span>` : ""}</div></div></li>`).join("")}</ol>`,
+    metas: () => ultCk ? `<p class="sub">Metas do laudo de ${dataBR(ultCk.data)}. Marque no retorno.</p><div class="metas">${ultCk.metas.map((m, k) => `<div class="meta"><b>${esc(m.t)}</b><p>${esc(m.d)}</p><div class="seg" role="group" aria-label="Situação da meta">${ST.map(([c, t]) => `<button type="button" class="s-${c}" data-meta="${k}" data-st="${c}" aria-pressed="${m.st === c}">${t}</button>`).join("")}</div></div>`).join("")}</div>` : `<p class="vazio">Ainda sem metas.</p>`
+  };
+  tela.innerHTML = `<div class="ficha-top"><span class="av" style="background:${COR[st] || "#9AA5B1"}">${esc(iniciais(p.nome))}</span>
+      <div><h1>${esc(p.nome)}</h1><p>${idade(p.nasc)} anos · ${p.sexo === "M" ? "masculino" : "feminino"} · ${p.altura} cm · paciente desde ${mesAno(p.visitas[0].data)}</p></div>
+      <div class="acoes-f"><button class="b esc" type="button" id="novo-ck">+ Novo check-up</button></div></div>
+    <div class="alertas">${alertas(p).map(([t, x]) => `<div class="alerta ${t}">${t === "r" ? "●" : t === "a" ? "◐" : "✓"} <span>${esc(x)}</span></div>`).join("")}</div>
+    <div class="tabs" role="tablist">${[["evolucao", "Evolução"], ["visitas", `Visitas (${p.visitas.length})`], ["metas", "Metas"]].map(([k, t]) => `<button type="button" role="tab" data-aba="${k}" aria-selected="${aba === k}">${t}</button>`).join("")}</div>
+    <div id="conteudo">${conteudo[aba]()}</div>`;
+  tela.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => { aba = b.dataset.aba; ficha(id); });
+  tela.querySelectorAll("[data-meta]").forEach(b => b.onclick = () => { Dados.metaStatus(p.id, ultCk.id, +b.dataset.meta, b.dataset.st); ficha(id); });
+  document.getElementById("novo-ck").onclick = () => novoCheckup(p);
+  window.scrollTo(0, 0);
+}
+
+/* Abre o gerador com os dados do paciente e a última visita como "anterior" */
+function novoCheckup(p) {
+  const ant = ultimaCom(p, v => v.tipo === "checkup") || p.visitas[p.visitas.length - 1];
+  const c = { nome: p.nome, sexo: p.sexo, idade: idade(p.nasc), altura: p.altura, data: iso(hoje), data_ant: ant.data };
+  for (const [k, v] of Object.entries({ ...ant.m, ...ant.e, ...ant.s })) if (v != null) c[k + "_ant"] = v;
+  const ult = p.visitas[p.visitas.length - 1];
+  if (ult.prev) Object.assign(c, ult.prev);
+  try { sessionStorage.setItem("medora-novo-checkup", JSON.stringify({ campos: c, paciente: p.nome })); } catch {}
+  location.href = "checkup.html";
+}
+
+/* ============ Rotas (#p1 abre a ficha) ============ */
+function rota() { const id = location.hash.slice(1); if (id) ficha(id); else lista(); }
+tela.addEventListener("click", ev => { const b = ev.target.closest(".pac"); if (b) location.hash = b.dataset.id; });
+document.getElementById("voltar").addEventListener("click", ev => { if (location.hash) { ev.preventDefault(); history.length > 1 ? history.back() : (location.hash = ""); } });
+document.getElementById("restaurar").onclick = () => { Dados.restaurar(); rota(); };
+window.addEventListener("hashchange", rota);
+rota();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>

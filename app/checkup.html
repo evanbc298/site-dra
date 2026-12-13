@@ -927,6 +927,18 @@ document.getElementById("imp-arq").onchange = async ev => {
 };
 preencher(EXEMPLO);
 
+/* Novo check-up vindo da ficha do paciente (pacientes.html) */
+{
+  let h = null; try { h = JSON.parse(sessionStorage.getItem("medora-novo-checkup")); sessionStorage.removeItem("medora-novo-checkup"); } catch {}
+  if (h && h.campos) {
+    form.reset(); document.querySelectorAll(".ia").forEach(e => e.classList.remove("ia"));
+    for (const [k, v] of Object.entries(h.campos)) { const el = form.elements[k]; if (el && v != null) el.value = typeof v === "number" ? String(v).replace(".", ",") : String(v); }
+    render();
+    iaAviso.hidden = false; iaAviso.textContent = `Check-up de ${h.paciente}: dados do paciente e a visita anterior já estão preenchidos. Agora é só a consulta de hoje.`;
+    try { abrir(1, false); } catch {}
+  }
+}
+
 if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
