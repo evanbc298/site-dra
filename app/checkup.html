@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#FBF7EF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap">
 <style>
 :root{
@@ -45,6 +46,36 @@ button,input,select,textarea{font:inherit;color:inherit}
 .anam dt{font-weight:800;color:var(--suave)}
 .anam dd{margin:0}
 .anam .alerta{background:#FDECEC;color:#8E1F23;border-radius:10px;padding:8px 10px;margin:0 0 8px;font-weight:800}
+.app-topo,.form,dialog.ia,.aviso-teste,.menu-mais{font-family:"Plus Jakarta Sans",system-ui,sans-serif;word-spacing:.04em}
+.app-topo .t b{font-weight:800;letter-spacing:-.01em}
+.mais{position:relative}
+.mais > summary{list-style:none;font-size:18px;line-height:1;padding:8px 14px}
+.mais > summary::-webkit-details-marker{display:none}
+.menu-mais{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--fio);border-radius:14px;box-shadow:0 12px 30px -12px rgba(42,43,47,.35);padding:6px;display:grid;min-width:190px;z-index:40}
+.menu-mais button{font:inherit;font-weight:700;font-size:14px;text-align:left;background:none;border:0;border-radius:10px;padding:11px 12px;cursor:pointer;color:var(--tinta)}
+.menu-mais button:hover{background:var(--ouro-claro)}
+.menu-mais #limpar{color:#B42318}
+.prog-card{background:#fff;border:1px solid var(--fio);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.pc-l1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pc-l1 b{font-size:17px;font-weight:800}
+.pc-l1 span{font-size:13px;font-weight:700;color:var(--ouro-esc)}
+.pc-barra{height:7px;border-radius:99px;background:#F1EBDD;margin:8px 0 8px;overflow:hidden}
+.pc-barra i{display:block;height:100%;background:linear-gradient(90deg,#D4B45A,#B8952F);border-radius:99px;transition:width .35s}
+.prog-card p{margin:0;font-size:13px;color:var(--t2)}
+.pc-ir{margin-top:10px;font:inherit;font-weight:700;font-size:13.5px;border:0;background:var(--tinta);color:#fff;border-radius:99px;padding:9px 14px;cursor:pointer;min-height:40px}
+details.sec > summary{gap:10px;justify-content:flex-start}
+details.sec summary .num{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#F1EBDD;color:var(--ouro-esc);font-size:13px;font-weight:800}
+details.sec[open] summary .num{background:var(--ouro);color:#fff}
+details.sec summary .tt{flex:1}
+details.sec summary .cont{font-size:12px;font-weight:800;color:var(--t3);background:#F6F2EA;border-radius:99px;padding:2px 9px}
+details.sec summary .cont:empty{display:none}
+details.sec summary .cont.ok{background:#E3F4EC;color:#17734F}
+details.sec summary .cont.parc{background:#FFF4DF;color:#8F6E22}
+details.sec[open]{border-color:#E2C063;box-shadow:0 0 0 3px rgba(201,168,76,.12)}
+.seguir{display:block;width:100%;margin-top:14px;font:inherit;font-weight:700;font-size:14.5px;border:1.5px solid var(--fio);background:#FBF7EF;color:var(--tinta);border-radius:12px;padding:12px;cursor:pointer;min-height:46px}
+.seguir:hover{border-color:var(--ouro)}
+.seguir.fim{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.ia-sec{width:100%;justify-content:center;margin:2px 0 12px;min-height:44px}
 .ia-b{border-color:#E4D3A1;background:#FFF9E8}
 .campo input.ia,.campo select.ia,.linha2 input.ia,textarea.ia{background:#FFF3CF!important;border-color:#E2C063!important}
 .ia-aviso{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FFF3CF;border:1px solid #E2C063;font-size:13px;font-weight:700;color:#7A5B12}
@@ -220,6 +251,7 @@ a.ext{color:var(--ouro-esc);font-weight:800}
   .app-topo .acoes .b{flex:none;padding:8px 13px;font-size:13px;min-height:40px}
   .app-topo .acoes #imprimir{order:-2}.app-topo .acoes #alternar{order:-3}
   .topo-l .pag{white-space:nowrap;font-size:11px}
+  .menu-mais{position:fixed;right:12px;top:118px}
   .aviso-teste{font-size:12px;padding:6px 12px}
 }
 @media print{
@@ -252,17 +284,14 @@ a.ext{color:var(--ouro-esc);font-weight:800}
   <div class="acoes">
     <button class="b alternar" type="button" id="alternar">Ver laudo</button>
     <a class="b" href="index.html" style="color:inherit">← Painel</a>
-    <button class="b ia-b" type="button" id="ia-ler" hidden>✦ Ler exames com IA</button>
-    <button class="b ia-b" type="button" id="ia-plano" hidden>✦ Sugerir plano com IA</button>
     <label class="b" id="imp-rot" style="color:inherit">Importar anamnese<input type="file" id="imp-arq" accept="application/json,.json" hidden></label>
-    <button class="b" type="button" id="exemplo">Preencher exemplo</button>
-    <button class="b" type="button" id="limpar">Limpar</button>
+    <details class="mais"><summary class="b" aria-label="Mais opções">⋯</summary><div class="menu-mais"><button type="button" id="exemplo">Preencher exemplo</button><button type="button" id="limpar">Limpar tudo</button></div></details>
     <button class="b ouro" type="button" id="imprimir">Salvar PDF</button>
   </div>
 </header>
 
 <div class="grade">
-  <div class="form" id="form-wrap"><p class="ia-aviso" id="ia-aviso" hidden></p><div class="anam" id="anam" hidden></div><form id="form" autocomplete="off" onsubmit="return false"></form></div>
+  <div class="form" id="form-wrap"><div class="prog-card" id="prog"></div><p class="ia-aviso" id="ia-aviso" hidden></p><div class="anam" id="anam" hidden></div><form id="form" autocomplete="off" onsubmit="return false"></form></div>
   <div class="previa"><div id="laudo"></div></div>
 </div>
 
@@ -485,15 +514,49 @@ function campoHTML(c, ant) {
   if (!ant) return `<div class="campo dois"><label for="${id}">${c.r}<small>${c.u || ""}</small></label><input id="${id}" name="${id}" inputmode="decimal"></div>`;
   return `<div class="campo"><label for="${id}">${c.r}<small>${c.u || ""}</small></label><input id="${id}" name="${id}" inputmode="decimal" aria-label="${c.r}, agora"><input class="ant" id="${id}_ant" name="${id}_ant" inputmode="decimal" aria-label="${c.r}, anterior"></div>`;
 }
-form.innerHTML = SECOES.map(s => {
+form.innerHTML = SECOES.map((s, k) => {
   let corpo;
   if (s.livre) corpo = `
     ${[1,2,3].map(n => `<span class="rot-f">Meta ${n}</span><div class="linha2"><input name="meta${n}_t" placeholder="Título curto (ex.: Mais movimento)"><input name="meta${n}_d" placeholder="O que fazer (ex.: 150 min de caminhada por semana)"></div>`).join("")}
     <span class="rot-f">Recomendações · uma por linha</span><textarea name="recs" rows="4"></textarea>
     <span class="rot-f">Observação para o paciente · opcional</span><textarea name="obs" rows="2"></textarea>`;
   else corpo = (s.dica ? `<p class="dica">${s.dica}</p>` : "") + (s.ant ? `<div class="cab-col"><span></span><span>Agora</span><span>Anterior</span></div>` : "") + s.campos.map(c => campoHTML(c, s.ant)).join("") + (s.id === "lab" ? `<div class="calc" id="calc-lab"></div>` : "") + (s.id === "hab" ? `<div class="calc" id="calc-fr"></div>` : "") + (s.id === "med" ? `<div class="calc" id="calc-med"></div>` : "");
-  return `<details class="sec" ${s.aberta ? "open" : ""}><summary>${s.nome}</summary><div class="sec-corpo">${corpo}</div></details>`;
+  const ia = s.id === "lab" ? `<button class="b ia-b ia-sec" type="button" id="ia-ler" hidden>✦ Ler exames com IA (foto ou PDF)</button>` : s.id === "plano" ? `<button class="b ia-b ia-sec" type="button" id="ia-plano" hidden>✦ Sugerir metas e recomendações com IA</button>` : "";
+  const prox = SECOES[k + 1];
+  const pe = prox ? `<button type="button" class="seguir" data-abre="${k + 1}">Continuar: ${prox.nome} →</button>` : `<button type="button" class="seguir fim" data-fim>Pronto: ver o laudo →</button>`;
+  return `<details class="sec" data-sec="${k}" ${s.aberta ? "open" : ""}><summary><span class="num">${k + 1}</span><span class="tt">${s.nome}</span><span class="cont" id="cont-${k}"></span></summary><div class="sec-corpo">${ia}${corpo}${pe}</div></details>`;
 }).join("");
+/* Navegação guiada entre seções */
+const SECS = [...form.querySelectorAll("details.sec")];
+function abrir(k, rolar = true) {
+  SECS.forEach((d, j) => { d.open = j === k; });
+  if (rolar && SECS[k]) setTimeout(() => SECS[k].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }), 30);
+}
+SECS.forEach((d, k) => d.querySelector("summary").addEventListener("click", ev => { ev.preventDefault(); abrir(d.open ? -1 : k, false); if (!d.open) return; }));
+form.addEventListener("click", ev => {
+  const b = ev.target.closest(".seguir"); if (!b) return;
+  if (b.dataset.fim) { abrir(-1, false); if (matchMedia("(max-width:1000px)").matches) document.getElementById("alternar").click(); else document.getElementById("laudo").scrollIntoView({ behavior: "smooth" }); return; }
+  abrir(+b.dataset.abre);
+});
+const ESSENCIAIS = [["nome","Nome"],["idade","Idade"],["altura","Altura"],["peso","Peso"],["cintura","Cintura"],["pas","Pressão"],["glicemia","Glicemia"],["hba1c","HbA1c"],["ct","Colesterol total"],["ldl","LDL"],["hdl","HDL"],["tg","Triglicerídeos"],["creat","Creatinina"],["phq9","Humor (PHQ-9)"],["meta1_t","Meta 1"]];
+const secDe = id => { const k = SECOES.findIndex(s => (s.campos || []).some(c => c.id === id)); return k < 0 ? SECOES.length - 1 : k; };
+function progresso() {
+  SECOES.forEach((s, k) => {
+    const els = [...SECS[k].querySelectorAll("input:not([type=file]):not(.ant),select,textarea")];
+    const n = els.filter(e => e.value.trim()).length, el = document.getElementById("cont-" + k);
+    el.textContent = n ? (n === els.length ? "✓" : `${n}/${els.length}`) : "";
+    el.className = "cont" + (n && n === els.length ? " ok" : n ? " parc" : "");
+  });
+  const falta = ESSENCIAIS.filter(([id]) => !(form.elements[id] && form.elements[id].value.trim()));
+  const pct = Math.round((ESSENCIAIS.length - falta.length) / ESSENCIAIS.length * 100);
+  const nome = form.elements.nome.value.trim();
+  const box = document.getElementById("prog");
+  const prox = falta.length ? secDe(falta[0][0]) : null;
+  box.innerHTML = `<div class="pc-l1"><b>${nome ? esc(nome.split(" ")[0]) : "Novo check-up"}</b><span>${pct}% do essencial</span></div>
+    <div class="pc-barra"><i style="width:${pct}%"></i></div>
+    ${falta.length ? `<p>Falta: ${falta.slice(0, 5).map(f => f[1]).join(", ")}${falta.length > 5 ? ` e mais ${falta.length - 5}` : ""}.</p><button type="button" class="pc-ir" data-abre="${prox}">Ir para ${esc(SECOES[prox].nome)} →</button>` : `<p>Tudo o que é essencial está preenchido. Revise o laudo e salve o PDF.</p>`}`;
+}
+document.getElementById("prog").addEventListener("click", ev => { const b = ev.target.closest(".pc-ir"); if (b) abrir(+b.dataset.abre); });
 
 const ler = () => Object.fromEntries(new FormData(form).entries());
 
@@ -676,6 +739,7 @@ function pagina4(D, R, A) {
 }
 
 function render() {
+  try { progresso(); } catch (e) {}
   const D = ler();
   const R = calcular(D, "");
   const A = calcular(D, "_ant");
@@ -714,6 +778,7 @@ function preencher(obj) {
 form.addEventListener("input", render);
 form.addEventListener("change", render);
 document.getElementById("exemplo").onclick = () => preencher(EXEMPLO);
+document.querySelector(".mais").addEventListener("click", ev => { if (ev.target.closest(".menu-mais button")) ev.currentTarget.open = false; });
 document.getElementById("limpar").onclick = () => { form.reset(); document.querySelectorAll(".ia").forEach(e => e.classList.remove("ia")); iaAviso.hidden = true; anamBox.hidden = true; render(); };
 let baixar = null;
 (async () => { if (window.claude && typeof window.claude.use === "function") { try { baixar = await window.claude.use("downloads"); } catch { baixar = null; } } })();
