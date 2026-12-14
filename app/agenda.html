@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agenda · MEDORA</title>
+<meta name="claude:search" content="Agenda do app MEDORA: consultas do dia e da semana, horários livres, situação de cada consulta, confirmação pelo WhatsApp ou e-mail e lista de retornos a marcar vinda dos alertas da ficha. Versão de demonstração com dados fictícios.">
+<meta name="theme-color" content="#FBF7EF">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--creme:#FBF7EF;--linho:#F3ECDF;--fio:#E4D9C6;--ouro:#C9A84C;--ouro-esc:#8F6E22;--tinta:#2A2B2F;--t2:#5B5A57;--t3:#8A857C;
+  --ruim:#E5484D;--atencao:#F28C28;--normal:#3E4A57;--bom:#22B07D;--otimo:#2D7FD3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--creme);color:var(--tinta);font:15.5px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;word-spacing:.05em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.teste{background:#FFF4E5;color:#8A4B00;text-align:center;font-size:12.5px;font-weight:700;padding:7px 12px;border-bottom:1px solid #F7D9B0;padding-top:calc(7px + env(safe-area-inset-top))}
+.teste button{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--fio)}
+.hd{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.hd a.volta{font-weight:700;text-decoration:none;color:var(--tinta);border:1.5px solid var(--fio);background:#fff;border-radius:99px;padding:8px 14px;min-height:42px;display:inline-flex;align-items:center}
+.hd b{font-weight:800;font-size:16px}
+.hd .esp{flex:1}
+.b{font:inherit;font-weight:700;font-size:14px;border-radius:99px;padding:9px 16px;min-height:42px;cursor:pointer;border:1.5px solid var(--fio);background:#fff;color:var(--tinta);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.b.ouro{background:var(--ouro);border-color:var(--ouro);color:#fff}
+.b.esc{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.b.zap{background:#1F9D55;border-color:#1F9D55;color:#fff}
+.b.peq{font-size:13px;padding:6px 12px;min-height:36px}
+.b:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid rgba(201,168,76,.4);outline-offset:1px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em;line-height:1.1;margin:6px 0 4px}
+h2{font-size:17px;margin:22px 0 10px;letter-spacing:-.01em}
+.sub{color:var(--t2);margin:0 0 14px}
+/* semana */
+.nav-sem{display:flex;align-items:center;gap:8px;margin:12px 0 8px}
+.nav-sem .mes{font-weight:800;flex:1}
+.nav-sem button{font:inherit;font-weight:800;border:1.5px solid var(--fio);background:#fff;border-radius:12px;min-width:42px;min-height:42px;cursor:pointer;color:var(--tinta)}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dia{font:inherit;color:inherit;border:1.5px solid var(--fio);background:#fff;border-radius:16px;padding:8px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:70px}
+.dia small{font-size:11.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.04em}
+.dia b{font-size:19px;line-height:1.2}
+.dia i{font-style:normal;font-size:11px;font-weight:800;color:var(--ouro-esc);min-height:15px}
+.dia.hoje b{color:var(--ouro-esc)}
+.dia[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.dia[aria-pressed=true] small,.dia[aria-pressed=true] i{color:#E9DDBF}
+.dia.fechado{opacity:.55}
+/* retornos */
+.marcar{display:grid;gap:8px}
+.rt{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--fio);border-left:5px solid var(--atencao);border-radius:16px;padding:12px 14px}
+.rt.r{border-left-color:var(--ruim)}
+.rt b{display:block}
+.rt small{color:var(--t2);font-size:13.5px}
+.rt .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+/* consultas */
+.resumo{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.resumo span{background:#fff;border:1px solid var(--fio);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.consultas{display:grid;gap:10px}
+.cs{display:grid;grid-template-columns:64px 1fr;gap:12px;background:#fff;border:1.5px solid var(--fio);border-radius:18px;padding:14px}
+.cs .h{text-align:center;border-right:1.5px solid var(--linho);padding-right:10px}
+.cs .h b{display:block;font-size:19px;line-height:1.1}
+.cs .h small{color:var(--t3);font-size:12px;font-weight:700}
+.cs .n{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.cs .n b{font-size:16.5px}
+.cs .obs{margin:4px 0 0;color:var(--t2);font-size:14px}
+.cs .tel{color:var(--t3);font-size:13px;font-weight:600}
+.cs .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cs.cancelado,.cs.faltou{opacity:.6}
+.cs.cancelado .n b{text-decoration:line-through}
+.chip{font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;background:#F6F2EA;color:var(--t2)}
+.st-agendado{background:#EEF2F5;color:var(--normal)}
+.st-confirmado{background:#E3F4EC;color:#17734F}
+.st-chegou{background:#DDEBFA;color:#1D5FA6}
+.st-atendido{background:#2A2B2F;color:#fff}
+.st-faltou{background:#FDECEC;color:#B42318}
+.st-cancelado{background:#F1EEE8;color:var(--t3)}
+.tp-primeira{background:#FBF1D9;color:var(--ouro-esc)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--fio)}
+.seg button{font:inherit;font-size:12.5px;font-weight:700;border:1.5px solid var(--fio);background:var(--creme);border-radius:99px;padding:6px 11px;cursor:pointer;min-height:36px;color:var(--tinta)}
+.seg button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.livres{display:flex;gap:6px;flex-wrap:wrap}
+.livres button{font:inherit;font-size:13.5px;font-weight:700;border:1.5px dashed var(--fio);background:transparent;border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--t2);min-height:40px}
+.livres button:hover{border-color:var(--ouro);color:var(--tinta);background:#fff}
+.vazio{color:var(--t3);padding:16px 4px}
+.nota-lgpd{font-size:12.5px;color:var(--t3);margin-top:22px}
+/* formulário */
+dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--creme);color:var(--tinta);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(42,43,47,.45)}
+.dlg{padding:20px}
+.dlg h3{margin:0 0 12px;font-size:20px}
+.campo{display:grid;gap:4px;margin-bottom:12px}
+.campo label{font-size:13px;font-weight:700;color:var(--t2)}
+.campo input,.campo select,.campo textarea{font:inherit;font-size:16px;border:1.5px solid var(--fio);border-radius:12px;padding:10px 12px;background:#fff;min-height:46px;color:var(--tinta);width:100%}
+.campo textarea{min-height:70px;resize:vertical}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aviso{background:#FFF4E5;color:#8A4B00;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;margin-bottom:12px}
+.rodape-d{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+#msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--tinta);color:#fff;padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+#msg.on{opacity:1;transform:translateX(-50%)}
+[hidden]{display:none!important}
+@media (max-width:640px){.rt{grid-template-columns:1fr}.rt .ac{justify-content:flex-start}.dia{padding:7px 0;min-height:64px}.dia b{font-size:17px}.duas{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#msg{transition:none}}
+</style>
+</head>
+<body>
+<div class="teste">Demonstração com dados fictícios. Nada aqui é real.<button type="button" id="restaurar">Restaurar exemplo</button></div>
+<header><div class="hd"><a class="volta" href="app.html">← Início</a><b>Agenda</b><span class="esp"></span><button class="b ouro" type="button" id="nova">+ Marcar</button></div></header>
+<main id="tela"></main>
+
+<dialog id="dlg"><form class="dlg" id="form" method="dialog">
+  <h3 id="dlg-t">Marcar consulta</h3>
+  <div class="campo"><label for="f-pac">Paciente</label><select id="f-pac"></select></div>
+  <div id="bloco-novo">
+    <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" autocomplete="off" required></div>
+  </div>
+  <div class="duas">
+    <div class="campo"><label for="f-tel">WhatsApp</label><input id="f-tel" inputmode="tel" placeholder="(47) 90000-0000"></div>
+    <div class="campo"><label for="f-tipo">Tipo</label><select id="f-tipo"><option value="primeira">Primeira consulta (60 min)</option><option value="checkup">Check-up (60 min)</option><option value="retorno">Retorno (30 min)</option></select></div>
+  </div>
+  <div class="duas">
+    <div class="campo"><label for="f-data">Dia</label><input id="f-data" type="date" required></div>
+    <div class="campo"><label for="f-hora">Horário</label><select id="f-hora" required></select></div>
+  </div>
+  <div class="aviso" id="f-conf" hidden></div>
+  <div class="campo"><label for="f-obs">Observação (aparece só para você)</label><textarea id="f-obs" placeholder="Ex.: trazer exames anteriores"></textarea></div>
+  <div class="rodape-d"><button class="b" type="button" id="f-cancelar">Voltar</button><button class="b esc" type="submit" id="f-salvar">Salvar</button></div>
+</form></dialog>
+<div id="msg" role="status" aria-live="polite"></div>
+
+<script src="dados-demo.js"></script>
+<script>
+"use strict";
+{
+const { Dados, U } = window.MEDORA;
+const { esc, dataBR, iso, hoje } = U;
+
+/* Horário de atendimento (ajustar quando houver local definido). 0 = domingo. */
+const EXPEDIENTE = { 1: ["08:00", "18:00"], 2: ["08:00", "18:00"], 3: ["08:00", "18:00"], 4: ["08:00", "18:00"], 5: ["08:00", "18:00"] };
+const PASSO = 30;
+const DUR = { primeira: 60, checkup: 60, retorno: 30 };
+const TIPO = { primeira: "Primeira consulta", checkup: "Check-up", retorno: "Retorno" };
+const STATUS = [["agendado", "Agendado"], ["confirmado", "Confirmado"], ["chegou", "Chegou"], ["atendido", "Atendido"], ["faltou", "Faltou"], ["cancelado", "Cancelado"]];
+const SEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+const SEM_LONGO = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+const ASSINA = "Dra. Jaqueline Galiza";
+const LINK_ANAMNESE = new URL("anamnese.html", location.href).href;
+
+const min = h => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
+const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const dt = s => new Date(s + "T12:00:00");
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const primeiro = n => String(n || "").split(" ")[0];
+const ativa = c => !["cancelado", "faltou"].includes(c.status);
+
+function horarios(data) {
+  const e = EXPEDIENTE[dt(data).getDay()]; if (!e) return [];
+  const L = []; for (let m = min(e[0]); m < min(e[1]); m += PASSO) L.push(hhmm(m)); return L;
+}
+function ocupado(data, hora, dur, ignorar) {
+  const a = min(hora), b = a + dur;
+  return Dados.consultas(data).find(c => c.id !== ignorar && ativa(c) && min(c.hora) < b && a < min(c.hora) + c.dur) || null;
+}
+function livres(data) {
+  const agora = iso(hoje) === data ? hoje.getHours() * 60 + hoje.getMinutes() : -1;
+  return horarios(data).filter(h => min(h) > agora && !ocupado(data, h, PASSO));
+}
+function proximoUtil(desde) { const d = dt(desde); for (let i = 0; i < 30; i++) { if (EXPEDIENTE[d.getDay()] && livres(iso(d)).length) return iso(d); d.setDate(d.getDate() + 1); } return desde; }
+
+/* Mensagens: só dia e horário. Nunca colocar exame, diagnóstico ou motivo (LGPD). */
+const MSG = {
+  confirmar: c => `Olá, ${primeiro(c.nome)}! Aqui é da agenda da ${ASSINA}. Sua consulta está marcada para ${SEM_LONGO[dt(c.data).getDay()]}, ${dataBR(c.data).slice(0, 5)}, às ${c.hora}. Pode confirmar respondendo SIM? Se precisar remarcar, é só avisar.` +
+    (c.tipo === "primeira" || c.tipo === "checkup" ? `\n\nAntes da consulta, responda o questionário de saúde pelo link (leva uns 10 minutos): ${LINK_ANAMNESE}` : ""),
+  retorno: p => `Olá, ${primeiro(p.nome)}! Aqui é da agenda da ${ASSINA}. Está chegando a hora do seu retorno. Qual dia e período ficam melhor para você?`
+};
+
+/* ============ Retornos a marcar (vêm da ficha) ============ */
+function aMarcar() {
+  const L = [], limite = new Date(hoje); limite.setDate(limite.getDate() + 30);
+  for (const p of Dados.listar()) {
+    const prox = [...p.visitas].reverse().find(v => v.proximo)?.proximo;
+    if (!prox || dt(prox) > limite) continue;
+    const tem = Dados.consultasDe(p.id).some(c => c.data >= iso(hoje) && ativa(c) && c.status !== "atendido");
+    if (!tem) L.push({ p, prox, atrasado: prox < iso(hoje) });
+  }
+  return L.sort((a, b) => a.prox.localeCompare(b.prox));
+}
+
+/* ============ Tela ============ */
+let sel = iso(hoje), inicio = (() => { const d = new Date(hoje); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; })();
+const tela = document.getElementById("tela");
+
+function render() {
+  const dias = [...Array(7)].map((_, i) => { const d = new Date(inicio); d.setDate(d.getDate() + i); return iso(d); });
+  const mes = cap(dt(dias[3]).toLocaleDateString("pt-BR", { month: "long", year: "numeric" }));
+  const C = Dados.consultas(sel), at = C.filter(ativa);
+  const LV = livres(sel), R = aMarcar(), d = dt(sel);
+  tela.innerHTML = `<h1>Agenda</h1><p class="sub">Toque num dia para ver as consultas. Os retornos que a ficha pede aparecem aqui para marcar.</p>
+    ${R.length ? `<h2>Para marcar (${R.length})</h2><div class="marcar">${R.map(({ p, prox, atrasado }) => `<div class="rt ${atrasado ? "r" : ""}"><div><b>${esc(p.nome)}</b><small>${atrasado ? `Retorno atrasado desde ${dataBR(prox)}` : `Retorno sugerido para ${dataBR(prox)}`}</small></div>
+      <div class="ac">${p.tel ? `<a class="b zap peq" href="${esc(U.whats(p.tel, MSG.retorno(p)))}" target="_blank" rel="noopener">Chamar no WhatsApp</a>` : ""}<button class="b esc peq" type="button" data-marcar="${esc(p.id)}">Agendar</button></div></div>`).join("")}</div>` : ""}
+    <div class="nav-sem"><button type="button" id="ant" aria-label="Semana anterior">‹</button><span class="mes">${esc(mes)}</span><button class="b peq" type="button" id="hoje">Hoje</button><button type="button" id="prox" aria-label="Próxima semana">›</button></div>
+    <div class="dias">${dias.map(x => { const n = Dados.consultas(x).filter(ativa).length, dd = dt(x);
+      return `<button type="button" class="dia ${x === iso(hoje) ? "hoje" : ""} ${EXPEDIENTE[dd.getDay()] ? "" : "fechado"}" data-dia="${x}" aria-pressed="${x === sel}"><small>${SEM[dd.getDay()]}</small><b>${dd.getDate()}</b><i>${n ? `${n} cons.` : ""}</i></button>`; }).join("")}</div>
+    <h2>${esc(cap(SEM_LONGO[d.getDay()]))}, ${d.getDate()} de ${esc(d.toLocaleDateString("pt-BR", { month: "long" }))}</h2>
+    ${at.length ? `<div class="resumo"><span>${at.length} ${at.length === 1 ? "consulta" : "consultas"}</span><span style="color:#17734F">${(n => `${n} ${n === 1 ? "confirmada" : "confirmadas"}`)(at.filter(c => c.status === "confirmado").length)}</span>${at.filter(c => c.status === "agendado").length ? `<span style="color:#8A4B00">${at.filter(c => c.status === "agendado").length} a confirmar</span>` : ""}</div>` : ""}
+    <div class="consultas">${C.map(cartao).join("") || `<p class="vazio">${EXPEDIENTE[d.getDay()] ? "Nenhuma consulta neste dia." : "Dia sem atendimento."}</p>`}</div>
+    ${LV.length ? `<h2>Horários livres</h2><div class="livres">${LV.map(h => `<button type="button" data-livre="${h}">${h}</button>`).join("")}</div>` : ""}
+    <p class="nota-lgpd">As mensagens abrem no seu WhatsApp ou e-mail para você revisar e enviar. Elas levam só o dia e o horário, nunca exames ou motivo da consulta.</p>`;
+}
+
+function cartao(c) {
+  const p = c.pid && Dados.obter(c.pid), email = p && p.email;
+  const fim = hhmm(min(c.hora) + c.dur);
+  return `<article class="cs ${c.status}"><div class="h"><b>${c.hora}</b><small>até ${fim}</small></div><div>
+    <div class="n"><b>${esc(c.nome)}</b><span class="chip tp-${c.tipo}">${TIPO[c.tipo]}</span><span class="chip st-${c.status}">${STATUS.find(s => s[0] === c.status)[1]}</span></div>
+    ${c.tel ? `<div class="tel">${esc(U.telBR(c.tel))}${c.lembrete ? ` · mensagem enviada em ${dataBR(c.lembrete)}` : ""}</div>` : ""}
+    ${c.obs ? `<p class="obs">${esc(c.obs)}</p>` : ""}
+    <div class="ac">
+      ${c.tel && ativa(c) && c.status !== "atendido" ? `<a class="b zap peq" href="${esc(U.whats(c.tel, MSG.confirmar(c)))}" target="_blank" rel="noopener" data-lembrou="${c.id}">Confirmar no WhatsApp</a>` : ""}
+      ${email && ativa(c) && c.status !== "atendido" ? `<a class="b peq" href="mailto:${esc(email)}?subject=${encodeURIComponent("Sua consulta com a " + ASSINA)}&body=${encodeURIComponent(MSG.confirmar(c))}" data-lembrou="${c.id}">E-mail</a>` : ""}
+      ${p ? `<a class="b peq" href="pacientes.html#${esc(p.id)}">Abrir ficha</a>` : ""}
+      <button class="b peq" type="button" data-editar="${c.id}">Editar</button>
+    </div>
+    <div class="seg" role="group" aria-label="Situação da consulta">${STATUS.map(([k, t]) => `<button type="button" data-st="${k}" data-id="${c.id}" aria-pressed="${c.status === k}">${t}</button>`).join("")}</div>
+  </div></article>`;
+}
+
+/* ============ Formulário ============ */
+const dlg = document.getElementById("dlg"), F = id => document.getElementById(id);
+let editando = null;
+function abrir(c) {
+  editando = c || null;
+  const P = Dados.listar();
+  F("f-pac").innerHTML = `<option value="">Pessoa nova (ainda sem ficha)</option>` + P.map(p => `<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join("");
+  const x = c || { pid: "", nome: "", tel: "", tipo: "primeira", data: proximoUtil(sel >= iso(hoje) ? sel : iso(hoje)), hora: "", obs: "" };
+  F("dlg-t").textContent = c && c.id ? "Editar consulta" : "Marcar consulta";
+  F("f-pac").value = x.pid || ""; F("f-nome").value = x.nome || ""; F("f-tel").value = U.telBR(x.tel);
+  F("f-tipo").value = x.tipo; F("f-data").value = x.data; F("f-obs").value = x.obs || "";
+  trocaPac(false); horas(x.hora); dlg.showModal();
+}
+function trocaPac(preenche = true) {
+  const p = Dados.obter(F("f-pac").value);
+  F("bloco-novo").hidden = !!p; F("f-nome").required = !p;
+  if (p && preenche) { F("f-tel").value = U.telBR(p.tel); if (F("f-tipo").value === "primeira") F("f-tipo").value = "retorno"; horas(); }
+}
+function horas(manter) {
+  const data = F("f-data").value, dur = DUR[F("f-tipo").value], H = horarios(data);
+  const atual = manter || F("f-hora").value;
+  F("f-hora").innerHTML = H.length ? H.map(h => { const o = ocupado(data, h, dur, editando && editando.id); return `<option value="${h}">${h}${o ? ` · ocupado (${esc(primeiro(o.nome))})` : ""}</option>`; }).join("") : `<option value="">Sem atendimento neste dia</option>`;
+  const livre = H.find(h => !ocupado(data, h, dur, editando && editando.id));
+  F("f-hora").value = H.includes(atual) ? atual : (livre || H[0] || "");
+  conflito();
+}
+function conflito() {
+  const data = F("f-data").value, h = F("f-hora").value, o = h && ocupado(data, h, DUR[F("f-tipo").value], editando && editando.id);
+  F("f-conf").hidden = !o && !!h;
+  F("f-conf").textContent = !h ? "Escolha um dia com atendimento." : o ? `Este horário encosta na consulta de ${o.nome} (${o.hora}). Dá para salvar assim mesmo, se for encaixe.` : "";
+}
+F("f-pac").onchange = () => trocaPac();
+F("f-data").onchange = () => horas();
+F("f-tipo").onchange = () => horas();
+F("f-hora").onchange = conflito;
+F("f-cancelar").onclick = () => dlg.close();
+F("form").onsubmit = ev => {
+  const p = Dados.obter(F("f-pac").value);
+  if (!F("f-hora").value || (!p && !F("f-nome").value.trim())) { ev.preventDefault(); return; }
+  const c = Object.assign(editando && editando.id ? editando : { status: "agendado", lembrete: null }, {
+    pid: p ? p.id : null, nome: p ? p.nome : F("f-nome").value.trim(), tel: F("f-tel").value.replace(/\D/g, ""),
+    tipo: F("f-tipo").value, dur: DUR[F("f-tipo").value], data: F("f-data").value, hora: F("f-hora").value, obs: F("f-obs").value.trim()
+  });
+  Dados.salvarConsulta(c);
+  sel = c.data; irPara(c.data); render();
+  aviso(`Consulta salva: ${dataBR(c.data).slice(0, 5)} às ${c.hora}.${c.tel ? " Agora é só confirmar no WhatsApp." : ""}`);
+};
+
+/* ============ Ações ============ */
+function irPara(data) { const d = dt(data); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); inicio = d; }
+tela.addEventListener("click", ev => {
+  const t = ev.target.closest("button,a"); if (!t) return;
+  if (t.id === "ant" || t.id === "prox") { inicio.setDate(inicio.getDate() + (t.id === "ant" ? -7 : 7)); sel = iso(inicio); render(); return; }
+  if (t.id === "hoje") { sel = iso(hoje); irPara(sel); render(); return; }
+  if (t.dataset.dia) { sel = t.dataset.dia; render(); return; }
+  if (t.dataset.livre) { abrir(null); F("f-data").value = sel; horas(t.dataset.livre); return; }
+  if (t.dataset.marcar) { const p = Dados.obter(t.dataset.marcar); abrir({ pid: p.id, nome: p.nome, tel: p.tel, tipo: "retorno", data: proximoUtil(iso(hoje)), hora: "", obs: "" }); editando = null; return; }
+  if (t.dataset.editar) { abrir(Dados.consultas().find(c => c.id === t.dataset.editar)); return; }
+  if (t.dataset.lembrou) { const c = Dados.consultas().find(x => x.id === t.dataset.lembrou); c.lembrete = iso(hoje); Dados.salvarConsulta(c); setTimeout(render, 300); return; }
+  if (t.dataset.st) { const c = Dados.consultas().find(x => x.id === t.dataset.id); c.status = t.dataset.st; Dados.salvarConsulta(c); render();
+    if (c.status === "atendido" && c.pid) aviso("Atendido. Registre o check-up ou retorno pela ficha."); }
+});
+document.getElementById("nova").onclick = () => abrir(null);
+document.getElementById("restaurar").onclick = () => { Dados.restaurar(); sel = iso(hoje); irPara(sel); render(); aviso("Exemplo restaurado."); };
+let tm; function aviso(t) { const m = document.getElementById("msg"); m.textContent = t; m.classList.add("on"); clearTimeout(tm); tm = setTimeout(() => m.classList.remove("on"), 3200); }
+
+/* ?p=ID vindo da ficha abre o formulário já com o paciente */
+const q = new URLSearchParams(location.search);
+if (!EXPEDIENTE[hoje.getDay()]) { const d = new Date(hoje); while (!EXPEDIENTE[d.getDay()]) d.setDate(d.getDate() + 1); sel = iso(d); }
+irPara(sel);
+render();
+if (q.get("p") && Dados.obter(q.get("p"))) { const p = Dados.obter(q.get("p")); abrir({ pid: p.id, nome: p.nome, tel: p.tel, tipo: "retorno", data: proximoUtil(iso(hoje)), hora: "", obs: "" }); editando = null; history.replaceState(null, "", "agenda.html"); }
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>

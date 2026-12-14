@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Documentos · MEDORA</title>
+<meta name="claude:search" content="Emissão de documentos no app MEDORA: pedido de exames com pacotes prontos, atestado de afastamento e declaração de comparecimento, com a marca da Dra. Jaqueline Galiza, ligados à ficha do paciente. Versão de demonstração com marca d'água.">
+<meta name="theme-color" content="#FBF7EF">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+:root{--creme:#FBF7EF;--linho:#F3ECDF;--fio:#E4D9C6;--ouro:#C9A84C;--ouro-esc:#8F6E22;--tinta:#2A2B2F;--t2:#5B5A57;--t3:#8A857C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--creme);color:var(--tinta);font:15.5px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;word-spacing:.05em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.teste{background:#FFF4E5;color:#8A4B00;text-align:center;font-size:12.5px;font-weight:700;padding:7px 12px;border-bottom:1px solid #F7D9B0;padding-top:calc(7px + env(safe-area-inset-top))}
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--fio)}
+.hd{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.hd a.volta{font-weight:700;text-decoration:none;color:var(--tinta);border:1.5px solid var(--fio);background:#fff;border-radius:99px;padding:8px 14px;min-height:42px;display:inline-flex;align-items:center}
+.hd b{font-weight:800;font-size:16px}
+.hd .esp{flex:1}
+.b{font:inherit;font-weight:700;font-size:14px;border-radius:99px;padding:9px 16px;min-height:42px;cursor:pointer;border:1.5px solid var(--fio);background:#fff;color:var(--tinta);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.b.ouro{background:var(--ouro);border-color:var(--ouro);color:#fff}
+.b.esc{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.b.peq{font-size:13px;padding:6px 12px;min-height:36px}
+.b:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid rgba(201,168,76,.4);outline-offset:1px}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+h1{font-size:clamp(26px,5vw,34px);letter-spacing:-.02em;line-height:1.1;margin:6px 0 4px}
+.sub{color:var(--t2);margin:0 0 14px}
+.tabs{display:flex;gap:6px;margin:4px 0 14px;overflow-x:auto;scrollbar-width:none}
+.tabs button{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--fio);background:#fff;border-radius:99px;padding:9px 16px;cursor:pointer;white-space:nowrap;min-height:42px;color:var(--tinta);flex:none}
+.tabs button[aria-selected=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.caixa{background:#fff;border:1.5px solid var(--fio);border-radius:18px;padding:16px;margin-bottom:12px}
+.caixa h3{margin:0 0 10px;font-size:15px}
+.campo{display:grid;gap:4px;margin-bottom:12px}
+.campo:last-child{margin-bottom:0}
+.campo label,.lbl{font-size:13px;font-weight:700;color:var(--t2)}
+.campo input,.campo select,.campo textarea{font:inherit;font-size:16px;border:1.5px solid var(--fio);border-radius:12px;padding:10px 12px;background:#fff;min-height:46px;color:var(--tinta);width:100%}
+.campo textarea{min-height:64px;resize:vertical}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pacotes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.grupo{margin-bottom:12px}
+.grupo b{display:block;font-size:12px;font-weight:800;color:var(--ouro-esc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.ex{display:flex;flex-wrap:wrap;gap:6px}
+.ex label{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--fio);border-radius:99px;padding:6px 12px 6px 9px;font-size:13.5px;font-weight:600;cursor:pointer;background:var(--creme);min-height:38px}
+.ex input{accent-color:var(--tinta);width:17px;height:17px;margin:0}
+.ex label:has(input:checked){background:var(--tinta);border-color:var(--tinta);color:#fff}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:14px;font-weight:600}
+.chk input{width:19px;height:19px;accent-color:var(--tinta);margin-top:2px;flex:none}
+.aviso{background:#FFF4E5;color:#8A4B00;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;margin-top:10px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.recentes{display:grid;gap:6px}
+.rc{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--linho);padding-top:8px;font-size:14px}
+.rc small{color:var(--t3);display:block}
+/* folha A4 */
+.previa{position:sticky;top:74px}
+.previa .lbl{display:block;margin-bottom:6px}
+.folha{background:#fff;aspect-ratio:210/297;width:100%;border-radius:6px;box-shadow:0 10px 30px rgba(42,43,47,.12);padding:7.5% 8.5%;display:flex;flex-direction:column;font-family:"Nunito Sans",system-ui,sans-serif;color:#2A2B2F;position:relative;overflow:hidden;container-type:inline-size}
+.folha *{font-size:max(9px,2.15cqw)}
+.f-topo{display:flex;align-items:center;gap:3.5cqw;padding-bottom:3cqw;border-bottom:.35cqw solid var(--ouro)}
+.f-topo img{width:9cqw;height:auto}
+.f-topo .nm{font-family:Fraunces,Georgia,serif;font-size:max(14px,4.6cqw);font-weight:600;letter-spacing:-.01em;line-height:1.05}
+.f-topo .ds{font-size:max(8px,1.85cqw);color:var(--t2);letter-spacing:.12em;text-transform:uppercase;margin-top:.6cqw}
+.f-tit{font-family:Fraunces,Georgia,serif;font-size:max(13px,3.6cqw);font-weight:600;margin:6cqw 0 1cqw;color:var(--tinta)}
+.f-pac{font-size:max(9px,2.3cqw);color:var(--t2);margin-bottom:4cqw}
+.f-pac b{color:var(--tinta)}
+.f-corpo{flex:1;line-height:1.6}
+.f-corpo ol{margin:0;padding-left:5cqw;columns:2;column-gap:6cqw}
+.f-corpo li{break-inside:avoid;margin-bottom:.6cqw}
+.f-corpo p{margin:0 0 2.5cqw;text-align:justify}
+.f-ind{margin-top:4cqw;font-size:max(9px,2.1cqw);color:var(--t2)}
+.f-ass{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:.6cqw;padding-top:6cqw}
+.f-ass .data{align-self:flex-start;margin-bottom:9cqw;color:var(--t2)}
+.f-ass .linha{width:55%;border-top:.25cqw solid #2A2B2F;margin-bottom:.8cqw}
+.f-ass b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:max(10px,2.6cqw)}
+.f-ass small{color:var(--t2)}
+.f-rod{margin-top:4cqw;border-top:.2cqw solid var(--linho);padding-top:2cqw;font-size:max(7px,1.7cqw);color:var(--t3);text-align:center}
+.marca-dagua{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.marca-dagua span{transform:rotate(-32deg);font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:max(20px,8.5cqw);letter-spacing:.06em;color:rgba(229,72,77,.13);white-space:nowrap;text-align:center;line-height:1.15}
+#msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--tinta);color:#fff;padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+#msg.on{opacity:1;transform:translateX(-50%)}
+[hidden]{display:none!important}
+@media (max-width:860px){main{grid-template-columns:1fr}.previa{position:static}}
+@media (max-width:520px){.duas{grid-template-columns:1fr}}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body>*:not(main),main>*:not(.previa),.previa>.lbl,.previa .acoes{display:none!important}
+  main{display:block;padding:0;max-width:none}
+  .previa{position:static}
+  .folha{box-shadow:none;border-radius:0;width:210mm;height:297mm;aspect-ratio:auto}
+  .folha *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="teste">Demonstração com dados fictícios. Os documentos saem com marca d'água e não têm valor.</div>
+<header><div class="hd"><a class="volta" href="app.html" id="voltar">← Início</a><b>Documentos</b><span class="esp"></span><button class="b esc" type="button" id="imprimir">Imprimir / PDF</button></div></header>
+<main>
+  <section>
+    <h1>Documentos</h1>
+    <p class="sub">Escolha o paciente e o tipo. A folha ao lado mostra como vai sair.</p>
+    <div class="caixa">
+      <div class="campo"><label for="pac">Paciente</label><select id="pac"></select></div>
+      <div id="avulso" hidden>
+        <div class="campo"><label for="nome">Nome completo</label><input id="nome" autocomplete="off"></div>
+      </div>
+      <div class="campo"><label for="doc">CPF ou documento (opcional)</label><input id="doc" autocomplete="off" inputmode="numeric"></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tipo="exames" aria-selected="true">Pedido de exames</button>
+      <button type="button" role="tab" data-tipo="atestado" aria-selected="false">Atestado</button>
+      <button type="button" role="tab" data-tipo="declaracao" aria-selected="false">Declaração de comparecimento</button>
+    </div>
+
+    <div id="t-exames">
+      <div class="caixa">
+        <h3>Pacotes prontos</h3>
+        <div class="pacotes" id="pacotes"></div>
+        <div id="grupos"></div>
+        <div class="campo"><label for="outros">Outros exames (um por linha)</label><textarea id="outros" placeholder="Ex.: Eletrocardiograma"></textarea></div>
+        <div class="campo"><label for="indic">Indicação clínica</label><input id="indic" value="Avaliação preventiva de saúde (check-up)"></div>
+      </div>
+    </div>
+
+    <div id="t-atestado" hidden>
+      <div class="caixa">
+        <div class="duas">
+          <div class="campo"><label for="dias">Dias de afastamento</label><input id="dias" type="number" min="1" max="30" value="1" inputmode="numeric"></div>
+          <div class="campo"><label for="inicio">A partir de</label><input id="inicio" type="date"></div>
+        </div>
+        <div class="campo"><label for="cid">CID (opcional)</label><input id="cid" placeholder="Ex.: J06.9" autocomplete="off"></div>
+        <label class="chk"><input type="checkbox" id="cid-ok"> O paciente autorizou a inclusão do CID no atestado.</label>
+        <div class="aviso" id="cid-aviso" hidden>O CID só entra no atestado com a autorização do paciente. Marque a caixa acima ou deixe o campo vazio.</div>
+      </div>
+    </div>
+
+    <div id="t-declaracao" hidden>
+      <div class="caixa">
+        <div class="campo"><label for="d-data">Dia</label><input id="d-data" type="date"></div>
+        <div class="duas">
+          <div class="campo"><label for="d-h1">Chegada</label><input id="d-h1" type="time" value="09:00"></div>
+          <div class="campo"><label for="d-h2">Saída</label><input id="d-h2" type="time" value="10:00"></div>
+        </div>
+        <div class="campo"><label for="d-acomp">Acompanhante (opcional)</label><input id="d-acomp" placeholder="Nome de quem acompanhou" autocomplete="off"></div>
+      </div>
+    </div>
+
+    <div class="caixa">
+      <h3>Emitidos recentemente</h3>
+      <div class="recentes" id="recentes"></div>
+    </div>
+  </section>
+
+  <section class="previa" aria-label="Prévia do documento">
+    <span class="lbl">Prévia (A4)</span>
+    <div class="folha" id="folha"></div>
+    <div class="acoes" style="margin-top:12px"><button class="b esc" type="button" id="imprimir2">Imprimir / salvar PDF</button></div>
+  </section>
+</main>
+<div id="msg" role="status" aria-live="polite"></div>
+
+<script src="dados-demo.js"></script>
+<script>
+"use strict";
+{
+const { Dados, U } = window.MEDORA;
+const { esc, dataBR, iso, hoje } = U;
+
+/* Dados da médica: preencher o CRM quando sair o registro. Enquanto vazio, sai uma linha para escrever à mão. */
+const MEDICA = { nome: "Dra. Jaqueline Galiza", titulo: "Médica", crm: "", cidade: "Balneário Camboriú" };
+const DEMO = true; // versão de demonstração: marca d'água em todo documento
+
+const GRUPOS = [
+  ["Sangue", ["Hemograma completo", "Ferritina", "Vitamina B12", "25-OH vitamina D"]],
+  ["Metabolismo", ["Glicemia de jejum", "Hemoglobina glicada (HbA1c)", "Insulina de jejum", "Colesterol total e frações", "Triglicerídeos", "Ácido úrico"]],
+  ["Rins", ["Creatinina", "Ureia", "Urina tipo 1 (EAS)", "Relação albumina/creatinina urinária"]],
+  ["Fígado", ["TGO (AST)", "TGP (ALT)", "Gama-GT", "Fosfatase alcalina", "Albumina"]],
+  ["Inflamação e tireoide", ["Proteína C reativa ultrassensível", "TSH", "T4 livre"]],
+  ["Infecções (rastreio)", ["Anti-HIV 1 e 2", "VDRL (sífilis)", "HBsAg (hepatite B)", "Anti-HCV (hepatite C)"]],
+  ["Rastreamento", ["Pesquisa de sangue oculto nas fezes (imunoquímica)", "Mamografia bilateral de rastreamento"]]
+];
+const PACOTES = {
+  "Check-up completo": ["Hemograma completo", "Ferritina", "Vitamina B12", "25-OH vitamina D", "Glicemia de jejum", "Hemoglobina glicada (HbA1c)", "Insulina de jejum", "Colesterol total e frações", "Triglicerídeos", "Ácido úrico", "Creatinina", "Ureia", "Urina tipo 1 (EAS)", "Relação albumina/creatinina urinária", "TGO (AST)", "TGP (ALT)", "Gama-GT", "Fosfatase alcalina", "Albumina", "Proteína C reativa ultrassensível", "TSH", "T4 livre"],
+  "Retorno (controle)": ["Glicemia de jejum", "Hemoglobina glicada (HbA1c)", "Colesterol total e frações", "Triglicerídeos", "Creatinina", "TGP (ALT)"],
+  "Rastreio de infecções": ["Anti-HIV 1 e 2", "VDRL (sífilis)", "HBsAg (hepatite B)", "Anti-HCV (hepatite C)"]
+};
+const EXT = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove", "vinte", "vinte e um", "vinte e dois", "vinte e três", "vinte e quatro", "vinte e cinco", "vinte e seis", "vinte e sete", "vinte e oito", "vinte e nove", "trinta"];
+const NOMES_TIPO = { exames: "Pedido de exames", atestado: "Atestado", declaracao: "Declaração de comparecimento" };
+
+const $ = id => document.getElementById(id);
+let tipo = "exames";
+
+/* ---------- montar formulário ---------- */
+$("pac").innerHTML = Dados.listar().map(p => `<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join("") + `<option value="">Outra pessoa (digitar nome)</option>`;
+$("pacotes").innerHTML = Object.keys(PACOTES).map(k => `<button class="b peq" type="button" data-pacote="${esc(k)}">${esc(k)}</button>`).join("") + `<button class="b peq" type="button" data-pacote="">Limpar</button>`;
+$("grupos").innerHTML = GRUPOS.map(([g, L]) => `<div class="grupo"><b>${esc(g)}</b><div class="ex">${L.map(x => `<label><input type="checkbox" name="ex" value="${esc(x)}">${esc(x)}</label>`).join("")}</div></div>`).join("");
+$("inicio").value = iso(hoje); $("d-data").value = iso(hoje);
+
+const q = new URLSearchParams(location.search);
+if (q.get("p") && Dados.obter(q.get("p"))) { $("pac").value = q.get("p"); $("voltar").href = "pacientes.html#" + q.get("p"); $("voltar").textContent = "← Ficha"; }
+if (q.get("tipo") && NOMES_TIPO[q.get("tipo")]) tipo = q.get("tipo");
+
+/* ---------- ler estado ---------- */
+function estado() {
+  const p = Dados.obter($("pac").value);
+  return {
+    tipo, pid: p ? p.id : null, nome: p ? p.nome : $("nome").value.trim(), doc: $("doc").value.trim(),
+    exames: [...document.querySelectorAll("input[name=ex]:checked")].map(i => i.value).concat($("outros").value.split("\n").map(s => s.trim()).filter(Boolean)),
+    indic: $("indic").value.trim(),
+    dias: Math.max(1, Math.min(30, +$("dias").value || 1)), inicio: $("inicio").value, cid: $("cid").value.trim().toUpperCase(), cidOk: $("cid-ok").checked,
+    dData: $("d-data").value, h1: $("d-h1").value, h2: $("d-h2").value, acomp: $("d-acomp").value.trim(),
+    data: iso(hoje)
+  };
+}
+function preencher(s) {
+  tipo = s.tipo;
+  $("pac").value = s.pid || ""; $("nome").value = s.pid ? "" : s.nome; $("doc").value = s.doc || "";
+  const fixos = new Set(GRUPOS.flatMap(g => g[1]));
+  document.querySelectorAll("input[name=ex]").forEach(i => i.checked = (s.exames || []).includes(i.value));
+  $("outros").value = (s.exames || []).filter(x => !fixos.has(x)).join("\n");
+  if (s.indic) $("indic").value = s.indic;
+  if (s.tipo === "atestado") { $("dias").value = s.dias; $("inicio").value = s.inicio; $("cid").value = s.cid || ""; $("cid-ok").checked = !!s.cidOk; }
+  if (s.tipo === "declaracao") { $("d-data").value = s.dData; $("d-h1").value = s.h1; $("d-h2").value = s.h2; $("d-acomp").value = s.acomp || ""; }
+}
+
+/* ---------- desenhar a folha ---------- */
+const dataLonga = s => dt(s).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+const dt = s => new Date(s + "T12:00:00");
+function folha(s) {
+  const p = s.pid && Dados.obter(s.pid);
+  const nome = s.nome || "Nome do paciente";
+  const linhaPac = `Paciente: <b>${esc(nome)}</b>${p ? ` · ${U.idade(p.nasc)} anos` : ""}${s.doc ? ` · Doc.: ${esc(s.doc)}` : ""}`;
+  let tit = NOMES_TIPO[s.tipo], corpo = "";
+  if (s.tipo === "exames") {
+    corpo = s.exames.length ? `<p>Solicito:</p><ol>${s.exames.map(x => `<li>${esc(x)}</li>`).join("")}</ol>${s.indic ? `<p class="f-ind">Indicação clínica: ${esc(s.indic)}</p>` : ""}` : `<p style="color:#8A857C">Escolha um pacote ou marque os exames.</p>`;
+  } else if (s.tipo === "atestado") {
+    const cid = s.cid && s.cidOk ? `<p>CID: ${esc(s.cid)} (incluído com autorização do paciente).</p>` : "";
+    corpo = `<p>Atesto, para os devidos fins, que <b>${esc(nome)}</b>${s.doc ? `, documento ${esc(s.doc)},` : ""} foi atendido(a) por mim nesta data e necessita de <b>${s.dias} (${EXT[s.dias]}) ${s.dias === 1 ? "dia" : "dias"}</b> de afastamento de suas atividades a partir de ${dataBR(s.inicio)}.</p>${cid}`;
+  } else {
+    corpo = `<p>Declaro, para os devidos fins, que <b>${esc(nome)}</b>${s.doc ? `, documento ${esc(s.doc)},` : ""} esteve em consulta médica no dia ${dataBR(s.dData)}, das ${esc(s.h1)} às ${esc(s.h2)}${s.acomp ? `, acompanhado(a) de ${esc(s.acomp)}` : ""}.</p>`;
+  }
+  return `<div class="f-topo"><img src="monograma-hd.png" alt=""><div><div class="nm">Jaqueline Galiza</div><div class="ds">${esc(MEDICA.titulo)}</div></div></div>
+    <div class="f-tit">${esc(tit)}</div>
+    <div class="f-pac">${linhaPac}</div>
+    <div class="f-corpo">${corpo}</div>
+    <div class="f-ass"><span class="data">${esc(MEDICA.cidade)}, ${dataLonga(s.data)}.</span><span class="linha"></span><b>${esc(MEDICA.nome)}</b><small>${esc(MEDICA.titulo)} · CRM-SC ${MEDICA.crm ? esc(MEDICA.crm) : "______________"}</small></div>
+    <div class="f-rod">Documento emitido pelo sistema MEDORA</div>
+    ${DEMO ? `<div class="marca-dagua" aria-hidden="true"><span>DEMONSTRAÇÃO<br>SEM VALOR</span></div>` : ""}`;
+}
+
+function render() {
+  document.querySelectorAll("[data-tipo]").forEach(b => b.setAttribute("aria-selected", b.dataset.tipo === tipo));
+  for (const t of Object.keys(NOMES_TIPO)) $("t-" + t).hidden = t !== tipo;
+  $("avulso").hidden = !!$("pac").value;
+  $("cid-aviso").hidden = !($("cid").value.trim() && !$("cid-ok").checked);
+  $("folha").innerHTML = folha(estado());
+}
+function recentes() {
+  const D = Dados.docs().slice(0, 8);
+  $("recentes").innerHTML = D.length ? D.map(d => `<div class="rc"><span><b>${esc(NOMES_TIPO[d.tipo])}</b><small>${esc(d.nome)} · ${dataBR(d.criado.slice(0, 10))}</small></span><button class="b peq" type="button" data-reabrir="${esc(d.id)}">Abrir</button></div>`).join("") : `<p style="color:var(--t3);margin:0;font-size:14px">Nenhum documento emitido ainda.</p>`;
+}
+
+/* ---------- eventos ---------- */
+document.querySelector("main").addEventListener("input", render);
+document.querySelector("main").addEventListener("change", render);
+document.querySelector("main").addEventListener("click", ev => {
+  const t = ev.target.closest("button"); if (!t) return;
+  if (t.dataset.tipo) { tipo = t.dataset.tipo; render(); }
+  if (t.dataset.pacote != null) { const L = PACOTES[t.dataset.pacote] || []; document.querySelectorAll("input[name=ex]").forEach(i => i.checked = L.includes(i.value)); render(); }
+  if (t.dataset.reabrir) { const d = Dados.docs().find(x => x.id === t.dataset.reabrir); if (d) { preencher(d.dados); render(); window.scrollTo({ top: 0, behavior: "smooth" }); } }
+});
+function imprimir() {
+  const s = estado();
+  if (!s.nome) { aviso("Escolha o paciente ou digite o nome."); return; }
+  if (s.tipo === "exames" && !s.exames.length) { aviso("Marque ao menos um exame."); return; }
+  if (s.tipo === "atestado" && s.cid && !s.cidOk) { aviso("Confirme a autorização do CID ou apague o campo."); return; }
+  Dados.registrarDoc({ tipo: s.tipo, pid: s.pid, nome: s.nome, dados: s });
+  recentes();
+  setTimeout(() => window.print(), 50);
+}
+$("imprimir").onclick = imprimir; $("imprimir2").onclick = imprimir;
+let tm; function aviso(t) { const m = $("msg"); m.textContent = t; m.classList.add("on"); clearTimeout(tm); tm = setTimeout(() => m.classList.remove("on"), 3200); }
+
+render(); recentes();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>

@@ -100,49 +100,13 @@ h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em;line-height:1.1;margin:6
 <header><div class="hd"><a class="volta" href="app.html" id="voltar">← Início</a><b id="titulo">Pacientes</b><span class="esp"></span><a class="b ouro" href="anamnese.html" id="novo">+ Novo paciente</a></div></header>
 <main id="tela"></main>
 
+<script src="dados-demo.js"></script>
 <script>
 "use strict";
 {
-/* ============ Camada de dados ============
-   Hoje: demonstração com pacientes fictícios guardados só neste aparelho.
-   Sistema real: as mesmas funções passam a ler/gravar no banco seguro (ver sistema/banco/schema.sql). */
-const CHAVE = "medora-demo-pacientes-v1";
-const hoje = new Date();
-const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const mesesAtras = m => { const d = new Date(hoje); d.setMonth(d.getMonth() - m); return iso(d); };
-function semente() {
-  return { pacientes: [
-    { id: "p1", nome: "Marina Exemplo", nasc: "1984-05-14", sexo: "F", altura: 164, consentimento: mesesAtras(13),
-      visitas: [
-        { id: "v1", data: mesesAtras(12), tipo: "checkup", m: { peso: 72.4, cintura: 91, pas: 128, pad: 84 }, e: { glicemia: 99, hba1c: 5.6, ldl: 148, hdl: 52, tg: 128 }, s: { phq9: 7, gad7: 8 }, idadeBio: 41.2, nota: 64, metas: [{ t: "Mais movimento", d: "150 min de caminhada por semana", st: "parc" }, { t: "Menos ultraprocessados", d: "Trocar lanches por frutas e castanhas", st: "ok" }, { t: "Sono regular", d: "Mesmo horário para dormir", st: "nao" }], nota_txt: "Primeiro check-up. Queixa de cansaço à tarde.", prev: { v_mama: "ok", v_colo: "ok", v_vacinas: "pend" } },
-        { id: "v2", data: mesesAtras(6), tipo: "checkup", m: { peso: 70.9, cintura: 88, pas: 122, pad: 80 }, e: { glicemia: 96, hba1c: 5.5, ldl: 138, hdl: 55, tg: 110 }, s: { phq9: 6, gad7: 7 }, idadeBio: 37.6, nota: 70, metas: [{ t: "Força 2x por semana", d: "Incluir 2 treinos de força", st: "ok" }, { t: "Sono regular", d: "Deitar até 23h", st: "parc" }, { t: "LDL abaixo de 130", d: "Menos embutidos", st: "ok" }], nota_txt: "Melhorou energia. Mantém caminhada.", prev: { v_mama: "ok", v_colo: "ok", v_vacinas: "pend" } },
-        { id: "v3", data: mesesAtras(1), tipo: "checkup", m: { peso: 68.7, cintura: 84, pas: 118, pad: 76 }, e: { glicemia: 92, hba1c: 5.4, ldl: 132, hdl: 58, tg: 96 }, s: { phq9: 4, gad7: 5 }, idadeBio: 32.8, nota: 72, metas: [{ t: "Mais movimento", d: "Chegar a 150 min + 2 treinos de força", st: "and" }, { t: "Sono mais regular", d: "Mesmo horário 7 dias por semana", st: "and" }, { t: "Colesterol LDL", d: "Repetir exame em 6 meses", st: "and" }], nota_txt: "Ótima evolução. Vacinas ainda pendentes.", prev: { v_mama: "ok", v_colo: "ok", v_vacinas: "pend" }, proximo: (() => { const d = new Date(hoje); d.setMonth(d.getMonth() + 5); return iso(d); })() }
-      ] },
-    { id: "p2", nome: "Roberto Fictício", nasc: "1968-09-02", sexo: "M", altura: 176, consentimento: mesesAtras(9),
-      visitas: [
-        { id: "v4", data: mesesAtras(8), tipo: "checkup", m: { peso: 94.2, cintura: 106, pas: 146, pad: 92 }, e: { glicemia: 118, hba1c: 6.1, ldl: 171, hdl: 38, tg: 236 }, s: { phq9: 3, gad7: 2 }, idadeBio: 63.1, nota: 46, metas: [{ t: "Pressão", d: "Medir em casa 3x por semana", st: "parc" }, { t: "Caminhar", d: "30 min por dia", st: "nao" }, { t: "Álcool", d: "No máximo 2 doses no fim de semana", st: "parc" }], nota_txt: "Pré-diabetes e pressão elevada. Encaminhado para reavaliação da pressão.", prev: { v_intestino: "pend", v_vacinas: "pend" } },
-        { id: "v5", data: mesesAtras(2), tipo: "retorno", m: { peso: 92.1, cintura: 103, pas: 138, pad: 88 }, e: {}, s: {}, metas: [], nota_txt: "Retorno. Pressão melhor, peso -2 kg. Pedidos exames de controle.", proximo: mesesAtras(1) }
-      ] },
-    { id: "p3", nome: "Ana Demonstração", nasc: "1991-01-23", sexo: "F", altura: 158, consentimento: mesesAtras(3),
-      visitas: [
-        { id: "v6", data: mesesAtras(2), tipo: "checkup", m: { peso: 55.3, cintura: 70, pas: 108, pad: 70 }, e: { glicemia: 84, hba1c: 5.1, ldl: 96, hdl: 71, tg: 64 }, s: { phq9: 11, gad7: 12 }, idadeBio: 30.4, nota: 79, metas: [{ t: "Saúde mental", d: "Conversar sobre acompanhamento psicológico", st: "and" }, { t: "Força", d: "2 treinos por semana", st: "and" }, { t: "Vitamina D", d: "Sol 15 min por dia", st: "and" }], nota_txt: "Exames ótimos. Ansiedade moderada: combinado acompanhamento.", prev: { v_colo: "pend", v_vacinas: "ok" }, proximo: (() => { const d = new Date(hoje); d.setMonth(d.getMonth() + 4); return iso(d); })() }
-      ] }
-  ] };
-}
-const Dados = {
-  _db: null,
-  carregar() {
-    if (this._db) return this._db;
-    try { this._db = JSON.parse(localStorage.getItem(CHAVE)); } catch { this._db = null; }
-    if (!this._db || !Array.isArray(this._db.pacientes)) this._db = semente();
-    return this._db;
-  },
-  salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(this._db)); } catch {} },
-  listar() { return this.carregar().pacientes; },
-  obter(id) { return this.listar().find(p => p.id === id) || null; },
-  metaStatus(pid, vid, k, st) { const v = this.obter(pid)?.visitas.find(x => x.id === vid); if (v && v.metas[k]) { v.metas[k].st = st; this.salvar(); } },
-  restaurar() { this._db = semente(); this.salvar(); }
-};
+/* Dados vêm de dados-demo.js (compartilhado com Agenda e Documentos) */
+const { Dados, U } = window.MEDORA;
+const hoje = U.hoje, iso = U.iso;
 
 /* ============ Utilidades ============ */
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -186,6 +150,8 @@ function alertas(p) {
   if (lst.length) L.push(["a", `Prevenção pendente: ${lst.join(", ")}.`]);
   const ex2 = p.visitas.filter(v => v.e && v.e.ldl != null);
   if (ex2.length) { const meses = (hoje - new Date(ex2[ex2.length - 1].data)) / (30.4 * 864e5); if (meses > 11) L.push(["a", "Exames de sangue com mais de 1 ano."]); }
+  const ag = Dados.consultasDe(p.id).find(c => c.data >= iso(hoje) && !["cancelado", "faltou", "atendido"].includes(c.status));
+  if (ag) { for (const x of L) if (x[1].startsWith("Retorno")) x[0] = "o", x[1] += " Já agendado."; L.push(["o", `Próxima consulta: ${dataBR(ag.data)} às ${ag.hora}${ag.status === "confirmado" ? " (confirmada)" : ""}.`]); }
   if (!L.length) L.push(["o", "Nada pendente. Tudo em dia."]);
   return L;
 }
@@ -261,7 +227,7 @@ function ficha(id) {
   };
   tela.innerHTML = `<div class="ficha-top"><span class="av" style="background:${COR[st] || "#9AA5B1"}">${esc(iniciais(p.nome))}</span>
       <div><h1>${esc(p.nome)}</h1><p>${idade(p.nasc)} anos · ${p.sexo === "M" ? "masculino" : "feminino"} · ${p.altura} cm · paciente desde ${mesAno(p.visitas[0].data)}</p></div>
-      <div class="acoes-f"><button class="b esc" type="button" id="novo-ck">+ Novo check-up</button></div></div>
+      <div class="acoes-f"><button class="b esc" type="button" id="novo-ck">+ Novo check-up</button><a class="b" href="agenda.html?p=${esc(p.id)}">Agendar</a><a class="b" href="documentos.html?p=${esc(p.id)}">Documentos</a></div></div>
     <div class="alertas">${alertas(p).map(([t, x]) => `<div class="alerta ${t}">${t === "r" ? "●" : t === "a" ? "◐" : "✓"} <span>${esc(x)}</span></div>`).join("")}</div>
     <div class="tabs" role="tablist">${[["evolucao", "Evolução"], ["visitas", `Visitas (${p.visitas.length})`], ["metas", "Metas"]].map(([k, t]) => `<button type="button" role="tab" data-aba="${k}" aria-selected="${aba === k}">${t}</button>`).join("")}</div>
     <div id="conteudo">${conteudo[aba]()}</div>`;
