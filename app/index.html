@@ -23,6 +23,7 @@ body{margin:0;background:var(--creme);color:var(--tinta);font:16px/1.5 "Plus Jak
 .topo img{width:40px}
 .topo b{display:block;font-weight:800;letter-spacing:.14em;font-size:15px}
 .topo span{font-size:13px;color:var(--t3);font-weight:600}
+#sair{margin-left:8px;font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--fio);color:var(--tinta);background:#fff;border-radius:99px;padding:9px 16px;cursor:pointer;min-height:44px}
 #instalar{margin-left:auto;font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--ouro);color:var(--ouro-esc);background:#fff;border-radius:99px;padding:9px 16px;cursor:pointer;min-height:44px}
 h1{font-size:clamp(30px,7vw,46px);line-height:1.08;letter-spacing:-.02em;margin:30px 0 6px;font-weight:700}
 .sub{color:var(--t2);margin:0 0 26px;font-size:16.5px;max-width:60ch}
@@ -84,7 +85,7 @@ a.card:hover{border-color:var(--ouro);transform:translateY(-2px)}
 </div>
 <div class="teste">Versão de teste: use somente dados fictícios.</div>
 <div class="wrap">
-  <div class="topo"><img src="monograma.png" alt=""><div><b>MEDORA</b><span>Dra. Jaqueline Galiza</span></div><button id="instalar" type="button" hidden>Instalar app</button></div>
+  <div class="topo"><img src="monograma.png" alt=""><div><b>MEDORA</b><span>Dra. Jaqueline Galiza</span></div><button id="instalar" type="button" hidden>Instalar app</button><button id="sair" type="button" hidden>Sair</button></div>
 
   <h1>Olá, Dra. Jaqueline.</h1>
   <p class="sub">Tudo do check-up num lugar só: a anamnese que o paciente responde em casa, o laudo visual e o seu painel de conteúdo.</p>
@@ -148,6 +149,7 @@ a.card:hover{border-color:var(--ouro);transform:translateY(-2px)}
 </div>
 <div id="msg" role="status" aria-live="polite"></div>
 
+<script src="config.js"></script>
 <script>
 {
 const aviso = t => { const m = document.getElementById("msg"); m.textContent = t; m.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => m.classList.remove("on"), 2600); };
@@ -159,6 +161,9 @@ document.getElementById("enviar").onclick = async () => {
   catch { aviso(url); }
 };
 let pedido = null;
+/* Sistema real: botão de sair */
+if (window.MEDORA_MODO === "real") { const sb = document.getElementById("sair"); sb.hidden = false; if (document.getElementById("instalar").hidden) sb.style.marginLeft = "auto";
+  sb.onclick = () => fetch("/api/sair", { method: "POST", headers: { "X-Medora": "1" } }).finally(() => location.replace("/entrar.html")); }
 const inst = document.getElementById("instalar");
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedido = e; inst.hidden = false; });
 inst.onclick = async () => { if (!pedido) return; pedido.prompt(); await pedido.userChoice.catch(() => null); pedido = null; inst.hidden = true; };

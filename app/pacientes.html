@@ -91,20 +91,44 @@ h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em;line-height:1.1;margin:6
 .seg button[aria-pressed=true].s-and{background:#EEF2F5;border-color:var(--normal);color:var(--normal)}
 .vazio{text-align:center;color:var(--t3);padding:30px 10px}
 .acoes-f{display:flex;gap:8px;flex-wrap:wrap}
+dialog{border:0;border-radius:22px;padding:0;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--creme);color:var(--tinta);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(42,43,47,.45)}
+.dlg{padding:20px}.dlg h3{margin:0 0 12px;font-size:20px}
+.campo{display:grid;gap:4px;margin-bottom:12px}.campo label{font-size:13px;font-weight:700;color:var(--t2)}
+.campo input,.campo select{font:inherit;font-size:16px;border:1.5px solid var(--fio);border-radius:12px;padding:10px 12px;background:#fff;min-height:46px;color:var(--tinta);width:100%}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:14px;font-weight:600;margin:4px 0 14px}.chk input{width:19px;height:19px;accent-color:var(--tinta);margin-top:2px;flex:none}
+.rodape-d{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 [hidden]{display:none!important}
 @media (max-width:640px){.ficha-top{grid-template-columns:auto 1fr}.ficha-top .acoes-f{grid-column:1/-1}.pac{grid-template-columns:auto 1fr}.pac .nota{display:none}}
 </style>
 </head>
 <body>
 <div class="teste" id="teste">Demonstração com pacientes fictícios. Nada aqui é real.<button type="button" id="restaurar">Restaurar exemplo</button></div>
-<header><div class="hd"><a class="volta" href="app.html" id="voltar">← Início</a><b id="titulo">Pacientes</b><span class="esp"></span><a class="b ouro" href="anamnese.html" id="novo">+ Novo paciente</a></div></header>
+<header><div class="hd"><a class="volta" href="app.html" id="voltar">← Início</a><b id="titulo">Pacientes</b><span class="esp"></span><button class="b ouro" type="button" id="novo">+ Novo paciente</button></div></header>
 <main id="tela"></main>
+<dialog id="dlg-novo"><form class="dlg" id="f-novo" method="dialog">
+  <h3>Novo paciente</h3>
+  <div class="campo"><label for="n-nome">Nome completo</label><input id="n-nome" required autocomplete="off"></div>
+  <div class="duas">
+    <div class="campo"><label for="n-nasc">Nascimento</label><input id="n-nasc" type="date" required></div>
+    <div class="campo"><label for="n-sexo">Sexo</label><select id="n-sexo" required><option value="F">Feminino</option><option value="M">Masculino</option></select></div>
+  </div>
+  <div class="duas">
+    <div class="campo"><label for="n-tel">WhatsApp</label><input id="n-tel" inputmode="tel" autocomplete="off"></div>
+    <div class="campo"><label for="n-alt">Altura (cm)</label><input id="n-alt" type="number" min="80" max="230" inputmode="numeric"></div>
+  </div>
+  <div class="campo"><label for="n-email">E-mail (opcional)</label><input id="n-email" type="email" autocomplete="off"></div>
+  <label class="chk"><input type="checkbox" id="n-lgpd" required> O paciente leu e assinou o termo de consentimento para uso dos dados de saúde (LGPD).</label>
+  <div class="rodape-d"><button class="b" type="button" id="n-voltar">Voltar</button><button class="b esc" type="submit">Cadastrar</button></div>
+</form></dialog>
 
-<script src="dados-demo.js"></script>
+<script src="config.js"></script>
+<script src="dados.js"></script>
 <script>
 "use strict";
 {
-/* Dados vêm de dados-demo.js (compartilhado com Agenda e Documentos) */
+/* Dados vêm de dados.js (compartilhado com Agenda e Documentos) */
 const { Dados, U } = window.MEDORA;
 const hoje = U.hoje, iso = U.iso;
 
@@ -172,7 +196,7 @@ function lista(filtro = "") {
       const u = p.visitas[p.visitas.length - 1], n = ultimaCom(p, v => v.nota != null)?.nota, st = stNota(n);
       const al = alertas(p).filter(a => a[0] !== "o");
       return `<button class="pac" type="button" data-id="${esc(p.id)}"><span class="av" style="background:${COR[st] || "#9AA5B1"}">${esc(iniciais(p.nome))}</span>
-        <span><b>${esc(p.nome)}</b><small>${idade(p.nasc)} anos · última visita ${dataBR(u.data)} · ${p.visitas.length} ${p.visitas.length === 1 ? "visita" : "visitas"}</small>
+        <span><b>${esc(p.nome)}</b><small>${idade(p.nasc)} anos · ${u ? `última visita ${dataBR(u.data)} · ${p.visitas.length} ${p.visitas.length === 1 ? "visita" : "visitas"}` : "ainda sem visitas"}</small>
         <span class="chips">${al.slice(0, 2).map(a => `<span class="chip ${a[0] === "r" ? "al" : "av2"}">${esc(a[1].split(":")[0].replace(/\.$/, ""))}</span>`).join("")}</span></span>
         ${n != null ? `<span class="nota"><b style="color:${COR[st]}">${n}</b><small>nota</small></span>` : "<span></span>"}</button>`;
     }).join("") || `<p class="vazio">Nenhum paciente com esse nome.</p>`}</div>`;
@@ -226,7 +250,7 @@ function ficha(id) {
     metas: () => ultCk ? `<p class="sub">Metas do laudo de ${dataBR(ultCk.data)}. Marque no retorno.</p><div class="metas">${ultCk.metas.map((m, k) => `<div class="meta"><b>${esc(m.t)}</b><p>${esc(m.d)}</p><div class="seg" role="group" aria-label="Situação da meta">${ST.map(([c, t]) => `<button type="button" class="s-${c}" data-meta="${k}" data-st="${c}" aria-pressed="${m.st === c}">${t}</button>`).join("")}</div></div>`).join("")}</div>` : `<p class="vazio">Ainda sem metas.</p>`
   };
   tela.innerHTML = `<div class="ficha-top"><span class="av" style="background:${COR[st] || "#9AA5B1"}">${esc(iniciais(p.nome))}</span>
-      <div><h1>${esc(p.nome)}</h1><p>${idade(p.nasc)} anos · ${p.sexo === "M" ? "masculino" : "feminino"} · ${p.altura} cm · paciente desde ${mesAno(p.visitas[0].data)}</p></div>
+      <div><h1>${esc(p.nome)}</h1><p>${idade(p.nasc)} anos · ${p.sexo === "M" ? "masculino" : "feminino"} · ${p.altura ? `${p.altura} cm · ` : ""}${p.visitas.length ? `paciente desde ${mesAno(p.visitas[0].data)}` : "cadastro novo"}</p></div>
       <div class="acoes-f"><button class="b esc" type="button" id="novo-ck">+ Novo check-up</button><a class="b" href="agenda.html?p=${esc(p.id)}">Agendar</a><a class="b" href="documentos.html?p=${esc(p.id)}">Documentos</a></div></div>
     <div class="alertas">${alertas(p).map(([t, x]) => `<div class="alerta ${t}">${t === "r" ? "●" : t === "a" ? "◐" : "✓"} <span>${esc(x)}</span></div>`).join("")}</div>
     <div class="tabs" role="tablist">${[["evolucao", "Evolução"], ["visitas", `Visitas (${p.visitas.length})`], ["metas", "Metas"]].map(([k, t]) => `<button type="button" role="tab" data-aba="${k}" aria-selected="${aba === k}">${t}</button>`).join("")}</div>
@@ -240,10 +264,11 @@ function ficha(id) {
 /* Abre o gerador com os dados do paciente e a última visita como "anterior" */
 function novoCheckup(p) {
   const ant = ultimaCom(p, v => v.tipo === "checkup") || p.visitas[p.visitas.length - 1];
-  const c = { nome: p.nome, sexo: p.sexo, idade: idade(p.nasc), altura: p.altura, data: iso(hoje), data_ant: ant.data };
-  for (const [k, v] of Object.entries({ ...ant.m, ...ant.e, ...ant.s })) if (v != null) c[k + "_ant"] = v;
+  const c = { nome: p.nome, sexo: p.sexo, idade: idade(p.nasc), altura: p.altura, data: iso(hoje) };
+  if (ant) c.data_ant = ant.data;
+  if (ant) for (const [k, v] of Object.entries({ ...ant.m, ...ant.e, ...ant.s })) if (v != null) c[k + "_ant"] = v;
   const ult = p.visitas[p.visitas.length - 1];
-  if (ult.prev) Object.assign(c, ult.prev);
+  if (ult && ult.prev) Object.assign(c, ult.prev);
   try { sessionStorage.setItem("medora-novo-checkup", JSON.stringify({ campos: c, paciente: p.nome })); } catch {}
   location.href = "checkup.html";
 }
@@ -252,9 +277,19 @@ function novoCheckup(p) {
 function rota() { const id = location.hash.slice(1); if (id) ficha(id); else lista(); }
 tela.addEventListener("click", ev => { const b = ev.target.closest(".pac"); if (b) location.hash = b.dataset.id; });
 document.getElementById("voltar").addEventListener("click", ev => { if (location.hash) { ev.preventDefault(); history.length > 1 ? history.back() : (location.hash = ""); } });
-document.getElementById("restaurar").onclick = () => { Dados.restaurar(); rota(); };
+const dn = document.getElementById("dlg-novo"), N = id => document.getElementById(id);
+document.getElementById("novo").onclick = () => { N("f-novo").reset(); dn.showModal(); };
+N("n-voltar").onclick = () => dn.close();
+N("f-novo").onsubmit = async ev => {
+  ev.preventDefault();
+  try {
+    const p = await Dados.criarPaciente({ nome: N("n-nome").value.trim(), nasc: N("n-nasc").value, sexo: N("n-sexo").value, altura: +N("n-alt").value || null, tel: N("n-tel").value.replace(/\D/g, ""), email: N("n-email").value.trim(), consentimento: N("n-lgpd").checked });
+    dn.close(); location.hash = p.id;
+  } catch (e) { alert(e.message); }
+};
+const rb = document.getElementById("restaurar"); if (rb) rb.onclick = () => { Dados.restaurar(); rota(); };
 window.addEventListener("hashchange", rota);
-rota();
+MEDORA.pronto.then(rota);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 </script>

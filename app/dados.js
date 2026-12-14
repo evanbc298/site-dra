@@ -1,7 +1,8 @@
 /* MEDORA · camada de dados compartilhada (Pacientes, Agenda, Documentos)
-   Hoje: demonstração com dados FICTÍCIOS guardados só neste aparelho (localStorage).
-   Sistema real: as mesmas funções passam a ler/gravar no banco seguro (sistema/banco/schema.sql),
-   sem mudar as telas. Nunca colocar dado de paciente real nesta versão. */
+   Dois modos, as telas não mudam:
+   - demonstração (GitHub Pages, arquivo local): dados FICTÍCIOS guardados só neste aparelho;
+   - real (servidor no Railway, config.js diz MEDORA_MODO = "real"): tudo vem da API, depois do
+     login com senha + código. Nada de paciente fica guardado no aparelho. */
 "use strict";
 (() => {
 const CHAVE = "medora-demo-pacientes-v1";
@@ -64,6 +65,10 @@ const Dados = {
   listar() { return this.carregar().pacientes; },
   obter(id) { return this.listar().find(p => p.id === id) || null; },
   metaStatus(pid, vid, k, st) { const v = this.obter(pid)?.visitas.find(x => x.id === vid); if (v && v.metas[k]) { v.metas[k].st = st; this.salvar(); } },
+  async criarPaciente(d) {
+    const p = { id: uid("p"), nome: d.nome, nasc: d.nasc, sexo: d.sexo, altura: d.altura, tel: d.tel, email: d.email, consentimento: iso(hoje), visitas: [] };
+    this.listar().push(p); this.salvar(); return p;
+  },
   /* Agenda */
   agenda() {
     if (this._ag) return this._ag;
@@ -97,5 +102,62 @@ const U = {
   whats: (tel, msg) => { let d = String(tel || "").replace(/\D/g, ""); if (d && !d.startsWith("55")) d = "55" + d; return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`; }
 };
 
-window.MEDORA = { Dados, U };
+/* ============ Modo real: API do servidor ============ */
+const REAL = window.MEDORA_MODO === "real";
+let fila = Promise.resolve();
+function aviso(msg) {
+  let b = document.getElementById("medora-erro");
+  if (!b) { b = document.createElement("div"); b.id = "medora-erro"; b.setAttribute("role", "alert");
+    b.style.cssText = "position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99;background:#8E1F23;color:#fff;font:700 14px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;padding:10px 16px;border-radius:12px;max-width:calc(100vw - 24px);box-shadow:0 8px 24px rgba(0,0,0,.2)";
+    document.body.appendChild(b); }
+  b.textContent = msg; clearTimeout(aviso.t); aviso.t = setTimeout(() => b.remove(), 6000);
+}
+async function api(metodo, url, corpo) {
+  const r = await fetch(url, { method: metodo, credentials: "same-origin", headers: corpo ? { "Content-Type": "application/json", "X-Medora": "1" } : { "X-Medora": "1" }, body: corpo ? JSON.stringify(corpo) : undefined });
+  if (r.status === 401) { location.href = "/entrar.html?volta=" + encodeURIComponent(location.pathname + location.search + location.hash); throw new Error("sessão"); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.erro || "Não foi possível salvar.");
+  return j;
+}
+/* Gravações em fila, uma de cada vez: assim uma consulta nova recebe o id do servidor antes da próxima edição. */
+const enfileira = fn => { fila = fila.then(fn).catch(e => { if (e.message !== "sessão") aviso("Não salvou: " + e.message + " Recarregue a página."); }); return fila; };
+if (REAL) {
+  Object.assign(Dados, {
+    carregar() { return this._db || (this._db = { pacientes: [] }); },
+    agenda() { return this._ag || (this._ag = { consultas: [] }); },
+    docs() { return this._docs || (this._docs = []); },
+    salvar() {},
+    metaStatus(pid, vid, k, st) {
+      const v = this.obter(pid)?.visitas.find(x => x.id === vid); if (!v || !v.metas[k]) return;
+      v.metas[k].st = st; enfileira(() => api("PATCH", `/api/visitas/${vid}/metas`, { k, st }));
+    },
+    salvarConsulta(c) {
+      const A = this.agenda().consultas;
+      if (!c.id) { c.id = "tmp-" + Math.random().toString(36).slice(2); }
+      if (!A.includes(c)) { const i = A.findIndex(x => x.id === c.id); if (i >= 0) A[i] = c; else A.push(c); }
+      enfileira(async () => { const novo = await api("POST", "/api/consultas", { ...c, id: c.id.startsWith("tmp-") ? null : c.id }); c.id = novo.id; });
+      return c;
+    },
+    registrarDoc(d) {
+      d.id = "tmp-" + Math.random().toString(36).slice(2); d.criado = new Date().toISOString(); this._docs.unshift(d);
+      enfileira(async () => { const r = await api("POST", "/api/documentos", d); d.id = r.id; d.criado = r.criado; });
+      return d;
+    },
+    async criarPaciente(d) {
+      const p = await api("POST", "/api/pacientes", d);
+      this.carregar().pacientes.push(p); this.carregar().pacientes.sort((a, b) => a.nome.localeCompare(b.nome)); return p;
+    },
+    restaurar() {}
+  });
+}
+const SEM_CONFIG = window.MEDORA_MODO === undefined; // config.js não carregou: sem conexão com o servidor
+const pronto = SEM_CONFIG
+  ? new Promise(() => { const f = () => aviso("Sem conexão com o servidor. Confira a internet e recarregue."); document.body ? f() : document.addEventListener("DOMContentLoaded", f); })
+  : REAL
+  ? api("GET", "/api/tudo").then(j => { Dados._db = { pacientes: j.pacientes }; Dados._ag = { consultas: j.consultas }; Dados._docs = j.docs; })
+  : Promise.resolve();
+// Avisos de "demonstração" somem no modo real
+if (REAL) { const tira = () => document.querySelectorAll(".teste").forEach(e => e.remove()); tira(); document.addEventListener("DOMContentLoaded", tira); }
+
+window.MEDORA = { Dados, U, real: REAL, pronto, api: REAL ? api : null };
 })();

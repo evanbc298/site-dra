@@ -164,7 +164,8 @@ h1{font-size:clamp(26px,5vw,34px);letter-spacing:-.02em;line-height:1.1;margin:6
 </main>
 <div id="msg" role="status" aria-live="polite"></div>
 
-<script src="dados-demo.js"></script>
+<script src="config.js"></script>
+<script src="dados.js"></script>
 <script>
 "use strict";
 {
@@ -173,7 +174,8 @@ const { esc, dataBR, iso, hoje } = U;
 
 /* Dados da médica: preencher o CRM quando sair o registro. Enquanto vazio, sai uma linha para escrever à mão. */
 const MEDICA = { nome: "Dra. Jaqueline Galiza", titulo: "Médica", crm: "", cidade: "Balneário Camboriú" };
-const DEMO = true; // versão de demonstração: marca d'água em todo documento
+/* Marca d'água: na demonstração sempre; no sistema real enquanto o CRM não estiver preenchido. */
+const MARCA = !MEDORA.real ? ["DEMONSTRAÇÃO", "SEM VALOR"] : !MEDICA.crm ? ["AGUARDANDO CRM", "NÃO EMITIR"] : null;
 
 const GRUPOS = [
   ["Sangue", ["Hemograma completo", "Ferritina", "Vitamina B12", "25-OH vitamina D"]],
@@ -196,6 +198,7 @@ const $ = id => document.getElementById(id);
 let tipo = "exames";
 
 /* ---------- montar formulário ---------- */
+function iniciar() {
 $("pac").innerHTML = Dados.listar().map(p => `<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join("") + `<option value="">Outra pessoa (digitar nome)</option>`;
 $("pacotes").innerHTML = Object.keys(PACOTES).map(k => `<button class="b peq" type="button" data-pacote="${esc(k)}">${esc(k)}</button>`).join("") + `<button class="b peq" type="button" data-pacote="">Limpar</button>`;
 $("grupos").innerHTML = GRUPOS.map(([g, L]) => `<div class="grupo"><b>${esc(g)}</b><div class="ex">${L.map(x => `<label><input type="checkbox" name="ex" value="${esc(x)}">${esc(x)}</label>`).join("")}</div></div>`).join("");
@@ -204,6 +207,7 @@ $("inicio").value = iso(hoje); $("d-data").value = iso(hoje);
 const q = new URLSearchParams(location.search);
 if (q.get("p") && Dados.obter(q.get("p"))) { $("pac").value = q.get("p"); $("voltar").href = "pacientes.html#" + q.get("p"); $("voltar").textContent = "← Ficha"; }
 if (q.get("tipo") && NOMES_TIPO[q.get("tipo")]) tipo = q.get("tipo");
+}
 
 /* ---------- ler estado ---------- */
 function estado() {
@@ -250,7 +254,7 @@ function folha(s) {
     <div class="f-corpo">${corpo}</div>
     <div class="f-ass"><span class="data">${esc(MEDICA.cidade)}, ${dataLonga(s.data)}.</span><span class="linha"></span><b>${esc(MEDICA.nome)}</b><small>${esc(MEDICA.titulo)} · CRM-SC ${MEDICA.crm ? esc(MEDICA.crm) : "______________"}</small></div>
     <div class="f-rod">Documento emitido pelo sistema MEDORA</div>
-    ${DEMO ? `<div class="marca-dagua" aria-hidden="true"><span>DEMONSTRAÇÃO<br>SEM VALOR</span></div>` : ""}`;
+    ${MARCA ? `<div class="marca-dagua" aria-hidden="true"><span>${MARCA.join("<br>")}</span></div>` : ""}`;
 }
 
 function render() {
@@ -262,7 +266,7 @@ function render() {
 }
 function recentes() {
   const D = Dados.docs().slice(0, 8);
-  $("recentes").innerHTML = D.length ? D.map(d => `<div class="rc"><span><b>${esc(NOMES_TIPO[d.tipo])}</b><small>${esc(d.nome)} · ${dataBR(d.criado.slice(0, 10))}</small></span><button class="b peq" type="button" data-reabrir="${esc(d.id)}">Abrir</button></div>`).join("") : `<p style="color:var(--t3);margin:0;font-size:14px">Nenhum documento emitido ainda.</p>`;
+  $("recentes").innerHTML = D.length ? D.map(d => `<div class="rc"><span><b>${esc(NOMES_TIPO[d.tipo])}</b><small>${esc(d.nome)} · ${new Date(d.criado).toLocaleDateString("pt-BR")}</small></span><button class="b peq" type="button" data-reabrir="${esc(d.id)}">Abrir</button></div>`).join("") : `<p style="color:var(--t3);margin:0;font-size:14px">Nenhum documento emitido ainda.</p>`;
 }
 
 /* ---------- eventos ---------- */
@@ -286,7 +290,7 @@ function imprimir() {
 $("imprimir").onclick = imprimir; $("imprimir2").onclick = imprimir;
 let tm; function aviso(t) { const m = $("msg"); m.textContent = t; m.classList.add("on"); clearTimeout(tm); tm = setTimeout(() => m.classList.remove("on"), 3200); }
 
-render(); recentes();
+MEDORA.pronto.then(() => { iniciar(); render(); recentes(); });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 </script>

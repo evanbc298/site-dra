@@ -130,7 +130,8 @@ dialog::backdrop{background:rgba(42,43,47,.45)}
 </form></dialog>
 <div id="msg" role="status" aria-live="polite"></div>
 
-<script src="dados-demo.js"></script>
+<script src="config.js"></script>
+<script src="dados.js"></script>
 <script>
 "use strict";
 {
@@ -290,15 +291,17 @@ tela.addEventListener("click", ev => {
     if (c.status === "atendido" && c.pid) aviso("Atendido. Registre o check-up ou retorno pela ficha."); }
 });
 document.getElementById("nova").onclick = () => abrir(null);
-document.getElementById("restaurar").onclick = () => { Dados.restaurar(); sel = iso(hoje); irPara(sel); render(); aviso("Exemplo restaurado."); };
+const rb = document.getElementById("restaurar"); if (rb) rb.onclick = () => { Dados.restaurar(); sel = iso(hoje); irPara(sel); render(); aviso("Exemplo restaurado."); };
 let tm; function aviso(t) { const m = document.getElementById("msg"); m.textContent = t; m.classList.add("on"); clearTimeout(tm); tm = setTimeout(() => m.classList.remove("on"), 3200); }
 
 /* ?p=ID vindo da ficha abre o formulário já com o paciente */
 const q = new URLSearchParams(location.search);
 if (!EXPEDIENTE[hoje.getDay()]) { const d = new Date(hoje); while (!EXPEDIENTE[d.getDay()]) d.setDate(d.getDate() + 1); sel = iso(d); }
 irPara(sel);
-render();
-if (q.get("p") && Dados.obter(q.get("p"))) { const p = Dados.obter(q.get("p")); abrir({ pid: p.id, nome: p.nome, tel: p.tel, tipo: "retorno", data: proximoUtil(iso(hoje)), hora: "", obs: "" }); editando = null; history.replaceState(null, "", "agenda.html"); }
+MEDORA.pronto.then(() => {
+  render();
+  if (q.get("p") && Dados.obter(q.get("p"))) { const p = Dados.obter(q.get("p")); abrir({ pid: p.id, nome: p.nome, tel: p.tel, tipo: "retorno", data: proximoUtil(iso(hoje)), hora: "", obs: "" }); editando = null; history.replaceState(null, "", "agenda.html"); }
+});
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 </script>
