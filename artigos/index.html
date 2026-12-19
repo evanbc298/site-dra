@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Artigos · Dra. Jaqueline Galiza</title>
+<meta name="description" content="Artigos de saúde com referências, escritos pela Dra. Jaqueline Galiza, médica (CRM-SC 45282).">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Dra. Jaqueline Galiza">
+<link rel="canonical" href="https://drajaquelinegaliza.com.br/artigos/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Artigos · Dra. Jaqueline Galiza"><meta property="og:description" content="Artigos de saúde com referências, escritos pela Dra. Jaqueline Galiza, médica (CRM-SC 45282).">
+<meta property="og:url" content="https://drajaquelinegaliza.com.br/artigos/"><meta property="og:site_name" content="Dra. Jaqueline Galiza">
+<meta property="og:image" content="https://drajaquelinegaliza.com.br/assets/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="/assets/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap"><style>:root{--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}h1,h2,h3,.marca b,.citacao,.rodape .id b{font-weight:600;letter-spacing:-.01em}</style>
+
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo"><div class="cont">
+  <a class="marca" href="/" aria-label="Página inicial"><img src="/assets/monograma.png" alt="" width="30" height="39"><span><b>Dra. Jaqueline Galiza</b><small>Médica · CRM-SC 45282</small></span></a>
+  <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="menu" id="menu" aria-label="Principal"><a href="/">Início</a><a href="/artigos/" aria-current="page">Artigos</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a></nav>
+</div></header>
+<main id="conteudo">
+
+<div class="cont"><header class="cab-pag">
+  <h1>Artigos</h1>
+  <p class="lead">Textos sobre dúvidas comuns de saúde, com as referências no fim de cada um.</p>
+</header>
+<form class="busca" role="search" onsubmit="return false"><input type="search" id="q" placeholder="Buscar por tema" aria-label="Buscar artigos"></form>
+<div class="filtros" id="cats"><button type="button" data-c="" aria-pressed="true">Todos</button><button type="button" data-c="Hábitos e alimentação" aria-pressed="false">Hábitos e alimentação</button><button type="button" data-c="Prevenção" aria-pressed="false">Prevenção</button><button type="button" data-c="Urgência e emergência" aria-pressed="false">Urgência e emergência</button></div>
+<p class="contagem" id="contagem" aria-live="polite"></p>
+<div class="lista" id="lista"><a class="linha-art" href="/artigos/afogamento-agua-doce/" data-c="Prevenção" data-t="a maioria das mortes por afogamento no brasil acontece em água doce segundo a sobrasa, 76% das mortes por afogamento no brasil acontecem em água doce e cerca de 14% em praias de mar. veja os principais fatores de risco e como se proteger no verão. prevenção"><div class="lado"><span class="cat">Prevenção</span><span>19 de dezembro de 2026</span></div><div><h3>A maioria das mortes por afogamento no Brasil acontece em água doce</h3><p>Rios, represas e lagoas somam cerca de 76% dos casos, segundo a Sobrasa. Veja o que aumenta o risco e como se proteger.</p></div></a><a class="linha-art" href="/artigos/classificacao-de-risco-pronto-socorro/" data-c="Urgência e emergência" data-t="por que, no pronto-socorro, quem chega depois pode ser atendido antes? no pronto-socorro, a ordem de atendimento é definida pela classificação de risco, não pela ordem de chegada. entenda as cores, o que significam e o que fazer se piorar enquanto espera. urgência e emergência"><div class="lado"><span class="cat">Urgência e emergência</span><span>19 de dezembro de 2026</span></div><div><h3>Por que, no pronto-socorro, quem chega depois pode ser atendido antes?</h3><p>A ordem de atendimento é definida pela gravidade, não pela hora de chegada. Veja como funciona a classificação de risco.</p></div></a><a class="linha-art" href="/artigos/peso-nas-festas-de-fim-de-ano/" data-c="Hábitos e alimentação" data-t="quanto peso a gente ganha nas festas de fim de ano? um estudo publicado no new england journal of medicine pesou 195 adultos antes e depois das festas: o ganho médio foi de menos de meio quilo. o problema é que ele não some no resto do ano. hábitos e alimentação"><div class="lado"><span class="cat">Hábitos e alimentação</span><span>19 de dezembro de 2026</span></div><div><h3>Quanto peso a gente ganha nas festas de fim de ano?</h3><p>Num estudo com 195 adultos, a média foi de menos de meio quilo. O problema é que esse peso não foi perdido depois.</p></div></a></div>
+<p class="contagem" id="nada" hidden>Nenhum artigo com esse termo. Se quiser sugerir o tema, use a página de <a href="/contato/">contato</a>.</p>
+<div style="height:90px"></div>
+</div>
+<script>
+(() => {
+  const q = document.getElementById("q"), itens = [...document.querySelectorAll("#lista .linha-art")], bts = [...document.querySelectorAll("#cats button")];
+  const p = new URLSearchParams(location.search); let cat = p.get("c") || ""; q.value = p.get("q") || "";
+  const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function filtra() {
+    const termos = norm(q.value).split(/\s+/).filter(Boolean); let n = 0;
+    itens.forEach(i => { const ok = (!cat || i.dataset.c === cat) && termos.every(t => norm(i.dataset.t).includes(t)); i.hidden = !ok; if (ok) n++; });
+    bts.forEach(b => b.setAttribute("aria-pressed", b.dataset.c === cat));
+    document.getElementById("nada").hidden = n > 0;
+    document.getElementById("contagem").textContent = n + (n === 1 ? " artigo" : " artigos");
+  }
+  q.addEventListener("input", filtra); bts.forEach(b => b.onclick = () => { cat = b.dataset.c; filtra(); }); filtra();
+})();
+</script>
+</main>
+<footer class="rodape"><div class="cont">
+  <div class="grade">
+    <div class="id"><b>Dra. Jaqueline Galiza</b><span>Médica · CRM-SC 45282</span><span>Balneário Camboriú, Itajaí e Vale do Itajaí (SC)</span>
+      <p class="urg">Em emergência, ligue 192 (SAMU).</p></div>
+    <div><h4>Site</h4><ul><li><a href="/">Início</a></li><li><a href="/artigos/">Artigos</a></li><li><a href="/sobre/">Sobre</a></li><li><a href="/contato/">Contato</a></li></ul></div>
+    <div><h4>Informações</h4><ul><li><a href="/politica-editorial/">Como os textos são feitos</a></li><li><a href="/privacidade/">Privacidade</a></li><li><a href="https://portal.cfm.org.br/busca-medicos/" target="_blank" rel="noopener">Consultar o CRM no CFM</a></li><li><a href="https://app.drajaquelinegaliza.com.br/" rel="nofollow">Área restrita</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Dra. Jaqueline Galiza · Médica · CRM-SC 45282</span><span>Os textos deste site são educativos e não substituem a consulta médica.</span></div>
+</div></footer>
+<script>
+(() => {
+  const b = document.querySelector(".abrir-menu"), m = document.getElementById("menu");
+  b.addEventListener("click", () => { const a = m.classList.toggle("aberto"); b.setAttribute("aria-expanded", a); });
+})();
+</script>
+</body>
+</html>
